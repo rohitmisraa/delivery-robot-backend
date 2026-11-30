@@ -1,0 +1,25 @@
+# For a host that already runs nginx. The app listens on loopback only; nginx terminates TLS.
+# Secrets come from deploy/.env on the server (never committed). See README.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: always
+    environment:
+      ROBOT_SERVER_MODE: vps
+      ROBOT_AUTH_REQUIRED: "true"
+      ROBOT_JWT_SECRET: ${ROBOT_JWT_SECRET:?set a secret}
+      ROBOT_SEED_ADMIN_USER: ${ROBOT_SEED_ADMIN_USER:-}
+      ROBOT_SEED_ADMIN_PASSWORD: ${ROBOT_SEED_ADMIN_PASSWORD:-}
+      ROBOT_PUBLIC_BASE_URL: ${ROBOT_PUBLIC_BASE_URL:-}
+      ROBOT_ALERT_WEBHOOK_URL: ${ROBOT_ALERT_WEBHOOK_URL:-}
+      ROBOT_DB_PATH: /data/robot.db
+      ROBOT_LOG_DIR: /data/logs
+    volumes:
+      - robot-data:/data
+    ports:
+      - "127.0.0.1:${ROBOT_HOST_PORT:-3040}:8000"
+
+volumes:
+  robot-data:

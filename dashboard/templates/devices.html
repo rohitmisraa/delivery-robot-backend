@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
+  <div class="space-y-4">
+    <form id="device-form" class="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+      <h2 class="mb-3 text-lg font-semibold">Provision a device</h2>
+      <label class="mb-2 block text-xs text-slate-400">Name
+        <input name="name" required placeholder="e.g. motor-esp32" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100">
+      </label>
+      <label class="mb-2 block text-xs text-slate-400">Role
+        <select name="role" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"><option>motor</option><option>cam</option></select>
+      </label>
+      <label class="mb-3 block text-xs text-slate-400">Kind
+        <select name="kind" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"><option>real</option><option>sim</option></select>
+      </label>
+      <button class="rounded-lg bg-cyan-700 px-3 py-2 text-sm font-semibold hover:bg-cyan-600">Create token</button>
+    </form>
+
+    <section id="token-card" class="hidden rounded-2xl border border-amber-500/50 bg-amber-950/30 p-4" role="alert">
+      <h2 class="mb-1 text-sm font-semibold text-amber-200">Copy this token now</h2>
+      <p class="mb-2 text-xs text-amber-100/80">It is shown once. The server only keeps a hash, so a lost token has to be rotated.</p>
+      <pre id="new-token" class="max-h-48 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-amber-500/30 bg-slate-950 p-3 font-mono text-xs text-amber-100"></pre>
+      <div class="mt-2 flex gap-2">
+        <button id="copy-token" type="button" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-500">Copy token</button>
+        <button id="hide-token" type="button" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800">Hide</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4">
+    <h2 class="mb-2 text-sm font-semibold">Devices</h2>
+    <div id="device-table" class="overflow-x-auto text-sm text-slate-400">Loading&hellip;</div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

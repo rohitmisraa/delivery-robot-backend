@@ -1,0 +1,35 @@
+[project]
+name = "robot"
+version = "0.2.0"
+description = "Robot control server, vision pipeline and operator dashboard"
+requires-python = ">=3.11"
+dependencies = [
+  "flask>=3.1,<4",
+  "flask-sock>=0.7",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.6",
+  "spectree>=3",
+  "PyJWT>=2.10",
+  "numpy>=2.1",
+  "opencv-contrib-python-headless>=4.10",
+  "onnxruntime>=1.20",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = false
+warn_return_any = false
+files = ["server/core", "server/logic"]

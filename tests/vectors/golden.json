@@ -1,0 +1,4344 @@
+{
+  "cases": [
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 1000
+        },
+        "scene": null,
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.261,
+          "manual_spin": 0.332,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": false,
+          "phase": "idle",
+          "target_marker": 4
+        },
+        "now_ms": 0,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 0,
+        "clear_since_ms": 400,
+        "last_e": 0.717
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 0,
+        "clear_since_ms": 400,
+        "last_e": 0.717
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "far",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.1031,
+            "C": 0.5712,
+            "R": 0.1879
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "estop",
+          "armed": true,
+          "manual_v": -0.145,
+          "manual_spin": -0.743,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": true,
+          "phase": "returning",
+          "target_marker": 4
+        },
+        "now_ms": 1000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 1000,
+        "clear_since_ms": 400,
+        "last_e": 0.56
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 1000,
+        "clear_since_ms": 400,
+        "last_e": 0.56
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 25.05447764496361,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 50,
+          "zones": {
+            "L": 0.7294,
+            "C": 0.2879,
+            "R": 0.9802
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "estop",
+          "armed": false,
+          "manual_v": 0.336,
+          "manual_spin": 1.058,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 2
+        },
+        "now_ms": 2000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 2600,
+        "clear_since_ms": 400,
+        "last_e": 0.594
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 2600,
+        "clear_since_ms": 400,
+        "last_e": 0.594
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.0607,
+            "C": 0.7015,
+            "R": 0.6471
+          },
+          "marker": {
+            "id": 4,
+            "cx": 0.2846,
+            "dist_cm": 121.88
+          },
+          "markers": [
+            {
+              "id": 4,
+              "cx": 0.2846,
+              "dist_cm": 121.88
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": -0.564,
+          "manual_spin": -0.85,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": false,
+          "phase": "idle",
+          "target_marker": 1
+        },
+        "now_ms": 3000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 3000,
+        "clear_since_ms": -1,
+        "last_e": -0.102
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 3000,
+        "clear_since_ms": -1,
+        "last_e": -0.102
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 50,
+          "zones": {
+            "L": 0.7064,
+            "C": 0.9865,
+            "R": 0.6827
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": false,
+          "manual_v": 0.662,
+          "manual_spin": -1.271,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": false,
+          "phase": "idle",
+          "target_marker": 0
+        },
+        "now_ms": 4000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 4600,
+        "clear_since_ms": 400,
+        "last_e": 0.133
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 4600,
+        "clear_since_ms": 400,
+        "last_e": 0.133
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.3981,
+            "C": 0.3941,
+            "R": 0.4815
+          },
+          "marker": {
+            "id": 1,
+            "cx": 0.0673,
+            "dist_cm": 70.54
+          },
+          "markers": [
+            {
+              "id": 1,
+              "cx": 0.0673,
+              "dist_cm": 70.54
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.898,
+          "manual_spin": 0.455,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 1
+        },
+        "now_ms": 5000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 5600,
+        "clear_since_ms": 0,
+        "last_e": 0.205
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 5600,
+        "clear_since_ms": 0,
+        "last_e": 0.205
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.4804,
+            "C": 0.3119,
+            "R": 0.1441
+          },
+          "marker": {
+            "id": 2,
+            "cx": 0.4786,
+            "dist_cm": 210.7
+          },
+          "markers": [
+            {
+              "id": 2,
+              "cx": 0.4786,
+              "dist_cm": 210.7
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": -0.404,
+          "manual_spin": 0.572,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 2
+        },
+        "now_ms": 6000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 6600,
+        "clear_since_ms": -1,
+        "last_e": 0.065
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 6600,
+        "clear_since_ms": -1,
+        "last_e": 0.065
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 195.8684483778534,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.8061,
+            "C": 0.8183,
+            "R": 0.7399
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": -0.613,
+          "manual_spin": 0.421,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 4
+        },
+        "now_ms": 7000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 7600,
+        "clear_since_ms": 0,
+        "last_e": -0.839
+      },
+      "command": {
+        "v": -0.4,
+        "e": 0.0,
+        "spin": 0.421,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R3_MANUAL",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 7600,
+        "clear_since_ms": 0,
+        "last_e": -0.839
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 30.028501120040005,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.4827,
+            "C": 0.9852,
+            "R": 0.6103
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.565,
+          "manual_spin": 1.001,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 1
+        },
+        "now_ms": 8000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 8600,
+        "clear_since_ms": -1,
+        "last_e": 0.602
+      },
+      "command": {
+        "v": 0.2,
+        "e": -0.8,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "avoid",
+        "reason": "R6_AVOID",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 8600,
+        "clear_since_ms": -1,
+        "last_e": -0.8
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 243.0560358006288,
+          "d_status": "ok",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.7248,
+            "C": 0.17,
+            "R": 0.127
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": 0.097,
+          "manual_spin": -1.914,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 0
+        },
+        "now_ms": 9000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 9600,
+        "clear_since_ms": -1,
+        "last_e": 0.652
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_stale",
+        "reason": "R2_DIST_STALE",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 9600,
+        "clear_since_ms": -1,
+        "last_e": 0.652
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 56.70537264539646,
+          "d_status": "ok",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.7637,
+            "C": 0.326,
+            "R": 0.5444
+          },
+          "marker": {
+            "id": 0,
+            "cx": 0.91,
+            "dist_cm": 112.6
+          },
+          "markers": [
+            {
+              "id": 0,
+              "cx": 0.91,
+              "dist_cm": 112.6
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.047,
+          "manual_spin": -1.925,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "returning",
+          "target_marker": 1
+        },
+        "now_ms": 10000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 10000,
+        "clear_since_ms": -1,
+        "last_e": -0.053
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_stale",
+        "reason": "R2_DIST_STALE",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 10000,
+        "clear_since_ms": -1,
+        "last_e": -0.053
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.7843,
+            "C": 0.1061,
+            "R": 0.5603
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.225,
+          "manual_spin": 0.022,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": false,
+          "phase": "idle",
+          "target_marker": 1
+        },
+        "now_ms": 11000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 11600,
+        "clear_since_ms": 400,
+        "last_e": 0.883
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 11600,
+        "clear_since_ms": 400,
+        "last_e": 0.883
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 176.30838113417002,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.84,
+            "C": 0.1371,
+            "R": 0.1216
+          },
+          "marker": {
+            "id": 0,
+            "cx": 0.6712,
+            "dist_cm": 134.22
+          },
+          "markers": [
+            {
+              "id": 0,
+              "cx": 0.6712,
+              "dist_cm": 134.22
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.287,
+          "manual_spin": -0.535,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 1
+        },
+        "now_ms": 12000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 12000,
+        "clear_since_ms": 0,
+        "last_e": 0.77
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.6,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R9_SEARCH",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 12000,
+        "clear_since_ms": 0,
+        "last_e": 0.77
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "far",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.3391,
+            "C": 0.1957,
+            "R": 0.3185
+          },
+          "marker": {
+            "id": 0,
+            "cx": 0.338,
+            "dist_cm": 143.01
+          },
+          "markers": [
+            {
+              "id": 0,
+              "cx": 0.338,
+              "dist_cm": 143.01
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": -0.871,
+          "manual_spin": 1.94,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 0
+        },
+        "now_ms": 13000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 13000,
+        "clear_since_ms": -1,
+        "last_e": -0.459
+      },
+      "command": {
+        "v": -0.4,
+        "e": 0.0,
+        "spin": 1.2,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R3_MANUAL",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 13000,
+        "clear_since_ms": -1,
+        "last_e": -0.459
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 36.74111202989094,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 50,
+          "zones": {
+            "L": 0.4059,
+            "C": 0.5366,
+            "R": 0.5148
+          },
+          "marker": {
+            "id": 2,
+            "cx": 0.0895,
+            "dist_cm": 26.68
+          },
+          "markers": [
+            {
+              "id": 2,
+              "cx": 0.0895,
+              "dist_cm": 26.68
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.603,
+          "manual_spin": -1.665,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 0
+        },
+        "now_ms": 14000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 14600,
+        "clear_since_ms": -1,
+        "last_e": -0.322
+      },
+      "command": {
+        "v": 0.2,
+        "e": -0.8,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "avoid",
+        "reason": "R6_AVOID",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 14600,
+        "clear_since_ms": -1,
+        "last_e": -0.8
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 140.5007090222186,
+          "d_status": "ok",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.5269,
+            "C": 0.2384,
+            "R": 0.1095
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": true
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.0,
+          "manual_spin": -1.288,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 0
+        },
+        "now_ms": 15000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 15000,
+        "clear_since_ms": -1,
+        "last_e": 0.466
+      },
+      "command": {
+        "v": 0.2,
+        "e": 0.466,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "quality",
+        "reason": "R4_QUALITY",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 15000,
+        "clear_since_ms": -1,
+        "last_e": 0.466
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.1063,
+            "C": 0.8189,
+            "R": 0.4322
+          },
+          "marker": {
+            "id": 4,
+            "cx": 0.9703,
+            "dist_cm": 99.26
+          },
+          "markers": [
+            {
+              "id": 4,
+              "cx": 0.9703,
+              "dist_cm": 99.26
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": -0.305,
+          "manual_spin": -1.782,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 0
+        },
+        "now_ms": 16000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 16600,
+        "clear_since_ms": 0,
+        "last_e": -0.674
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 16600,
+        "clear_since_ms": 0,
+        "last_e": -0.674
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 25.69879381344302,
+          "d_status": "ok",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 50,
+          "zones": {
+            "L": 0.5988,
+            "C": 0.6927,
+            "R": 0.0452
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": 0.094,
+          "manual_spin": -1.022,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": false,
+          "phase": "idle",
+          "target_marker": 1
+        },
+        "now_ms": 17000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 17600,
+        "clear_since_ms": 0,
+        "last_e": -0.832
+      },
+      "command": {
+        "v": 0.094,
+        "e": 0.0,
+        "spin": -1.022,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R3_MANUAL",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 17600,
+        "clear_since_ms": 0,
+        "last_e": -0.832
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "far",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.0909,
+            "C": 0.817,
+            "R": 0.1439
+          },
+          "marker": {
+            "id": 4,
+            "cx": 0.0225,
+            "dist_cm": 98.23
+          },
+          "markers": [
+            {
+              "id": 4,
+              "cx": 0.0225,
+              "dist_cm": 98.23
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "estop",
+          "armed": true,
+          "manual_v": 0.441,
+          "manual_spin": -0.023,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "returning",
+          "target_marker": 1
+        },
+        "now_ms": 18000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 18600,
+        "clear_since_ms": 400,
+        "last_e": 0.402
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 18600,
+        "clear_since_ms": 400,
+        "last_e": 0.402
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 50
+        },
+        "scene": null,
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.006,
+          "manual_spin": 0.141,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 0
+        },
+        "now_ms": 19000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 19600,
+        "clear_since_ms": -1,
+        "last_e": 0.692
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 19600,
+        "clear_since_ms": -1,
+        "last_e": 0.692
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "far",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.4939,
+            "C": 0.3826,
+            "R": 0.479
+          },
+          "marker": {
+            "id": 0,
+            "cx": 0.617,
+            "dist_cm": 196.4
+          },
+          "markers": [
+            {
+              "id": 0,
+              "cx": 0.617,
+              "dist_cm": 196.4
+            }
+          ],
+          "quality_flag": true
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": -0.733,
+          "manual_spin": -0.07,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 2
+        },
+        "now_ms": 20000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 20000,
+        "clear_since_ms": 400,
+        "last_e": -0.021
+      },
+      "command": {
+        "v": -0.4,
+        "e": 0.0,
+        "spin": -0.07,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R3_MANUAL",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 20000,
+        "clear_since_ms": 400,
+        "last_e": -0.021
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 178.6733757447544,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.7672,
+            "C": 0.9933,
+            "R": 0.5491
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": true
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.936,
+          "manual_spin": -0.202,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 4
+        },
+        "now_ms": 21000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 21000,
+        "clear_since_ms": 400,
+        "last_e": -0.819
+      },
+      "command": {
+        "v": 0.2,
+        "e": -0.819,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "scene_stale",
+        "reason": "R4_SCENE_STALE",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 21000,
+        "clear_since_ms": 400,
+        "last_e": -0.819
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 188.13411361274197,
+          "d_status": "ok",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.6034,
+            "C": 0.6317,
+            "R": 0.2796
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": false,
+          "manual_v": -0.017,
+          "manual_spin": -0.197,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 1
+        },
+        "now_ms": 22000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 22600,
+        "clear_since_ms": -1,
+        "last_e": 0.68
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 22600,
+        "clear_since_ms": -1,
+        "last_e": 0.68
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 5.426638569788304,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.9399,
+            "C": 0.1957,
+            "R": 0.0117
+          },
+          "marker": {
+            "id": 2,
+            "cx": 0.3722,
+            "dist_cm": 123.94
+          },
+          "markers": [
+            {
+              "id": 2,
+              "cx": 0.3722,
+              "dist_cm": 123.94
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "estop",
+          "armed": true,
+          "manual_v": 0.709,
+          "manual_spin": -0.877,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "returning",
+          "target_marker": 2
+        },
+        "now_ms": 23000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 23000,
+        "clear_since_ms": 0,
+        "last_e": -0.128
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 23000,
+        "clear_since_ms": 0,
+        "last_e": -0.128
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 82.32233629757921,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.8843,
+            "C": 0.812,
+            "R": 0.6309
+          },
+          "marker": {
+            "id": 1,
+            "cx": 0.7196,
+            "dist_cm": 24.35
+          },
+          "markers": [
+            {
+              "id": 1,
+              "cx": 0.7196,
+              "dist_cm": 24.35
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": 0.824,
+          "manual_spin": 0.2,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "dwelling",
+          "target_marker": 4
+        },
+        "now_ms": 24000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 24600,
+        "clear_since_ms": 0,
+        "last_e": 0.478
+      },
+      "command": {
+        "v": 0.4,
+        "e": 0.0,
+        "spin": 0.2,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R3_MANUAL",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 24600,
+        "clear_since_ms": 0,
+        "last_e": 0.478
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 244.19256322041426,
+          "d_status": "ok",
+          "age_ms": 1000
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.3008,
+            "C": 0.5573,
+            "R": 0.3944
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "estop",
+          "armed": true,
+          "manual_v": 0.993,
+          "manual_spin": -0.2,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 1
+        },
+        "now_ms": 25000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 25600,
+        "clear_since_ms": 400,
+        "last_e": -0.818
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": true,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 25600,
+        "clear_since_ms": 400,
+        "last_e": -0.818
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 63.586012275776305,
+          "d_status": "ok",
+          "age_ms": 50
+        },
+        "scene": {
+          "age_ms": 0,
+          "zones": {
+            "L": 0.8873,
+            "C": 0.7497,
+            "R": 0.4128
+          },
+          "marker": {
+            "id": 1,
+            "cx": 0.3769,
+            "dist_cm": 108.08
+          },
+          "markers": [
+            {
+              "id": 1,
+              "cx": 0.3769,
+              "dist_cm": 108.08
+            }
+          ],
+          "quality_flag": true
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": false,
+          "manual_v": 0.794,
+          "manual_spin": -0.462,
+          "manual_age_ms": 5000
+        },
+        "mission": {
+          "active": true,
+          "phase": "searching",
+          "target_marker": 4
+        },
+        "now_ms": 26000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 26000,
+        "clear_since_ms": -1,
+        "last_e": -0.936
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "estop",
+        "ttl_ms": 1000,
+        "safety_flag": "estop",
+        "reason": "R1_ESTOP",
+        "armed": false
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "R",
+        "avoid_hold_until_ms": 26000,
+        "clear_since_ms": -1,
+        "last_e": -0.936
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 178.83038730997023,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 5000,
+          "zones": {
+            "L": 0.0002,
+            "C": 0.3915,
+            "R": 0.9268
+          },
+          "marker": {
+            "id": 4,
+            "cx": 0.9722,
+            "dist_cm": 82.05
+          },
+          "markers": [
+            {
+              "id": 4,
+              "cx": 0.9722,
+              "dist_cm": 82.05
+            }
+          ],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": 0.443,
+          "manual_spin": 0.589,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 0
+        },
+        "now_ms": 27000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 27000,
+        "clear_since_ms": -1,
+        "last_e": -0.535
+      },
+      "command": {
+        "v": 0.2,
+        "e": -0.535,
+        "spin": 0.0,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "scene_stale",
+        "reason": "R4_SCENE_STALE",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "L",
+        "avoid_hold_until_ms": 27000,
+        "clear_since_ms": -1,
+        "last_e": -0.535
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": 230.38042682565728,
+          "d_status": "ok",
+          "age_ms": 0
+        },
+        "scene": {
+          "age_ms": 50,
+          "zones": {
+            "L": 0.5283,
+            "C": 0.4374,
+            "R": 0.7638
+          },
+          "marker": null,
+          "markers": [],
+          "quality_flag": false
+        },
+        "mode": {
+          "mode": "auto",
+          "armed": true,
+          "manual_v": -0.998,
+          "manual_spin": 0.15,
+          "manual_age_ms": 100
+        },
+        "mission": {
+          "active": true,
+          "phase": "returning",
+          "target_marker": 2
+        },
+        "now_ms": 28000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 28000,
+        "clear_since_ms": 0,
+        "last_e": 0.053
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.6,
+        "mode": "auto",
+        "ttl_ms": 1000,
+        "safety_flag": "",
+        "reason": "R9_SEARCH",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 28000,
+        "clear_since_ms": 0,
+        "last_e": 0.053
+      }
+    },
+    {
+      "fn": "decide",
+      "inputs": {
+        "sensor": {
+          "d": null,
+          "d_status": "fault",
+          "age_ms": 1000
+        },
+        "scene": null,
+        "mode": {
+          "mode": "manual",
+          "armed": true,
+          "manual_v": -0.275,
+          "manual_spin": -0.415,
+          "manual_age_ms": 0
+        },
+        "mission": {
+          "active": true,
+          "phase": "moving",
+          "target_marker": 2
+        },
+        "now_ms": 29000,
+        "cfg": {
+          "STOP_CM": 30.0,
+          "SLOW_CM": 60.0,
+          "MAX_V": 0.4,
+          "MAX_SPIN": 1.2,
+          "K_STEER": 1.2,
+          "K_TARGET": 1.0,
+          "CMD_TTL_MS": 1000,
+          "SCENE_STALE_MS": 1000,
+          "DIST_STALE_MS": 200,
+          "SENSOR_HZ": 10,
+          "MOTOR_HZ": 50,
+          "YOLO_CONF": 0.4,
+          "YOLO_IMGSZ": 320,
+          "EDGE_W": 0.8,
+          "ZONE_BLOCKED": 0.5,
+          "CENTER_CLEAR": 0.4,
+          "AVOID_HOLD_MS": 600,
+          "AVOID_SPIN": 0.8,
+          "AVOID_STEER": 0.8,
+          "PWM_MIN": 0.45,
+          "TRIM_L": 1.0,
+          "TRIM_R": 1.0,
+          "WHEEL_BASE_M": 0.18,
+          "ARUCO_DICT": "DICT_4X4_50",
+          "MARKER_SIZE_CM": 15.0,
+          "CAM_FOCAL_PX": 320.0,
+          "ARRIVE_CM": 40.0,
+          "HOME_MARKER_ID": 0,
+          "SEARCH_SPIN": 0.6,
+          "SEARCH_TIMEOUT_MS": 8000,
+          "MANUAL_TTL_MS": 400,
+          "MAX_RANGE_CM": 500.0,
+          "NONE_FAULT_MS": 500,
+          "MARKER_CENTER_TOL": 0.15,
+          "ARRIVE_HOLD_FRAMES": 3,
+          "PERSON_CLASS_W": 1.5,
+          "SLOW_FACTOR": 0.5,
+          "FOV_DEG": 70.0,
+          "ROBOT_RADIUS_CM": 16.0,
+          "MISSION_DWELL_MS": 1000,
+          "GLARE_SAT_FRAC": 0.15,
+          "DARK_FRAC": 0.5,
+          "ZONE_LOWER_FRAC": 0.6
+        }
+      },
+      "ctx": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 29000,
+        "clear_since_ms": -1,
+        "last_e": -0.009
+      },
+      "command": {
+        "v": 0.0,
+        "e": 0.0,
+        "spin": 0.0,
+        "mode": "manual",
+        "ttl_ms": 1000,
+        "safety_flag": "dist_fault",
+        "reason": "R2_DIST_FAULT",
+        "armed": true
+      },
+      "ctx_out": {
+        "avoid_latched": false,
+        "avoid_side": "",
+        "avoid_hold_until_ms": 29000,
+        "clear_since_ms": -1,
+        "last_e": -0.009
+      }
+    },
+    {
+      "fn": "advance",
+      "mission": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      },
+      "snap": {
+        "marker": null,
+        "confirm": false
+      },
+      "dt_ms": 100,
+      "now_ms": 100,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "mission_out": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "searching",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 100
+      },
+      "events": [
+        "searching"
+      ]
+    },
+    {
+      "fn": "advance",
+      "mission": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "searching",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 100
+      },
+      "snap": {
+        "marker": {
+          "id": 1,
+          "cx": 0.5,
+          "dist_cm": 20
+        },
+        "confirm": false
+      },
+      "dt_ms": 100,
+      "now_ms": 200,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "mission_out": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 1,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 200
+      },
+      "events": [
+        "moving"
+      ]
+    },
+    {
+      "fn": "advance",
+      "mission": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 1,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 200
+      },
+      "snap": {
+        "marker": {
+          "id": 1,
+          "cx": 0.5,
+          "dist_cm": 20
+        },
+        "confirm": false
+      },
+      "dt_ms": 100,
+      "now_ms": 300,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "mission_out": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 2,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 300
+      },
+      "events": []
+    },
+    {
+      "fn": "advance",
+      "mission": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 8000,
+        "arrive_count": 2,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 300
+      },
+      "snap": {
+        "marker": {
+          "id": 1,
+          "cx": 0.5,
+          "dist_cm": 20
+        },
+        "confirm": false
+      },
+      "dt_ms": 100,
+      "now_ms": 400,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "mission_out": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 1,
+        "phase": "awaiting_confirm",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 400
+      },
+      "events": [
+        "arrived",
+        "phase:awaiting_confirm"
+      ]
+    },
+    {
+      "fn": "advance",
+      "mission": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 1,
+        "phase": "awaiting_confirm",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 400
+      },
+      "snap": {
+        "marker": {
+          "id": 1,
+          "cx": 0.5,
+          "dist_cm": 20
+        },
+        "confirm": true
+      },
+      "dt_ms": 100,
+      "now_ms": 500,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "mission_out": {
+        "id": "vec",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 2,
+        "phase": "moving",
+        "target_marker": 2,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 500
+      },
+      "events": [
+        "confirmed",
+        "phase:moving"
+      ]
+    },
+    {
+      "fn": "make_mission",
+      "type": "goto",
+      "markers": [
+        1,
+        2
+      ],
+      "loop": false,
+      "mission": {
+        "id": "mk",
+        "type": "goto",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      }
+    },
+    {
+      "fn": "make_mission",
+      "type": "goto",
+      "markers": [
+        4
+      ],
+      "loop": true,
+      "mission": {
+        "id": "mk",
+        "type": "goto",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 4
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 4,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": true,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      }
+    },
+    {
+      "fn": "make_mission",
+      "type": "transport",
+      "markers": [
+        1,
+        2
+      ],
+      "loop": false,
+      "mission": {
+        "id": "mk",
+        "type": "transport",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "wait_confirm",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 2,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      }
+    },
+    {
+      "fn": "make_mission",
+      "type": "delivery",
+      "markers": [
+        4
+      ],
+      "loop": false,
+      "mission": {
+        "id": "mk",
+        "type": "delivery",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 4
+          },
+          {
+            "kind": "wait_dwell",
+            "marker_id": 4,
+            "dwell_ms": 1000
+          },
+          {
+            "kind": "go",
+            "marker_id": 0
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 4,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": false,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      }
+    },
+    {
+      "fn": "make_mission",
+      "type": "patrol",
+      "markers": [
+        1,
+        2
+      ],
+      "loop": false,
+      "mission": {
+        "id": "mk",
+        "type": "patrol",
+        "steps": [
+          {
+            "kind": "go",
+            "marker_id": 1
+          },
+          {
+            "kind": "go",
+            "marker_id": 2
+          }
+        ],
+        "index": 0,
+        "phase": "moving",
+        "target_marker": 1,
+        "dwell_left_ms": 0,
+        "search_left_ms": 0,
+        "arrive_count": 0,
+        "active": true,
+        "loop": true,
+        "paused_from": "",
+        "result": "",
+        "updated_ms": 0
+      }
+    },
+    {
+      "fn": "motion",
+      "v": 0.3,
+      "e": 0.4,
+      "spin": 0.0,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "wheels": [
+        0.4,
+        0.156
+      ],
+      "pose": {
+        "x": 12.755734407986829,
+        "y": 20.366507670639354,
+        "theta": 0.06444444444444444
+      }
+    },
+    {
+      "fn": "motion",
+      "v": 0.0,
+      "e": 0.0,
+      "spin": 0.8,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "wheels": [
+        -0.072,
+        0.072
+      ],
+      "pose": {
+        "x": 10.0,
+        "y": 20.0,
+        "theta": 0.28
+      }
+    },
+    {
+      "fn": "motion",
+      "v": 0.2,
+      "e": 0.0,
+      "spin": -0.5,
+      "cfg": {
+        "STOP_CM": 30.0,
+        "SLOW_CM": 60.0,
+        "MAX_V": 0.4,
+        "MAX_SPIN": 1.2,
+        "K_STEER": 1.2,
+        "K_TARGET": 1.0,
+        "CMD_TTL_MS": 1000,
+        "SCENE_STALE_MS": 1000,
+        "DIST_STALE_MS": 200,
+        "SENSOR_HZ": 10,
+        "MOTOR_HZ": 50,
+        "YOLO_CONF": 0.4,
+        "YOLO_IMGSZ": 320,
+        "EDGE_W": 0.8,
+        "ZONE_BLOCKED": 0.5,
+        "CENTER_CLEAR": 0.4,
+        "AVOID_HOLD_MS": 600,
+        "AVOID_SPIN": 0.8,
+        "AVOID_STEER": 0.8,
+        "PWM_MIN": 0.45,
+        "TRIM_L": 1.0,
+        "TRIM_R": 1.0,
+        "WHEEL_BASE_M": 0.18,
+        "ARUCO_DICT": "DICT_4X4_50",
+        "MARKER_SIZE_CM": 15.0,
+        "CAM_FOCAL_PX": 320.0,
+        "ARRIVE_CM": 40.0,
+        "HOME_MARKER_ID": 0,
+        "SEARCH_SPIN": 0.6,
+        "SEARCH_TIMEOUT_MS": 8000,
+        "MANUAL_TTL_MS": 400,
+        "MAX_RANGE_CM": 500.0,
+        "NONE_FAULT_MS": 500,
+        "MARKER_CENTER_TOL": 0.15,
+        "ARRIVE_HOLD_FRAMES": 3,
+        "PERSON_CLASS_W": 1.5,
+        "SLOW_FACTOR": 0.5,
+        "FOV_DEG": 70.0,
+        "ROBOT_RADIUS_CM": 16.0,
+        "MISSION_DWELL_MS": 1000,
+        "GLARE_SAT_FRAC": 0.15,
+        "DARK_FRAC": 0.5,
+        "ZONE_LOWER_FRAC": 0.6
+      },
+      "wheels": [
+        0.045,
+        -0.045
+      ],
+      "pose": {
+        "x": 10.0,
+        "y": 20.0,
+        "theta": 0.15000000000000002
+      }
+    },
+    {
+      "fn": "score",
+      "edge": 0.2,
+      "yolo": 0.9,
+      "edge_w": 0.8,
+      "score": 0.7200000000000001
+    },
+    {
+      "fn": "world",
+      "scenario": "factory",
+      "steps": [
+        {
+          "x": 81.42699040627961,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 83.26282040903182,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 85.2157849173198,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 87.20230902332162,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 89.19844811504916,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 91.19734194630887,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 93.19702502365864,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 95.19693422379912,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 97.19690820920381,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 99.19690075589747,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 101.19689862048945,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        },
+        {
+          "x": 103.19689800868481,
+          "y": 300.0,
+          "theta": 0.0,
+          "reason": "R7_SLOW",
+          "phase": "moving"
+        }
+      ]
+    }
+  ]
+}

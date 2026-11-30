@@ -1,0 +1,55 @@
+{
+  "name": "factory",
+  "title": "Factory floor",
+  "theme": "factory",
+  "width": 800,
+  "height": 600,
+  "cargo": {"kind": "crate", "label": "Parts"},
+  "robot": {"x": 80, "y": 300, "theta": 0, "face_marker": 1},
+  "markers": [
+    {"id": 0, "x": 80, "y": 300, "role": "home", "name": "Home"},
+    {"id": 1, "x": 230, "y": 300, "role": "pickup", "name": "Pickup"},
+    {"id": 2, "x": 420, "y": 300, "role": "drop", "name": "Drop"}
+  ],
+  "obstacles": [
+    {"name": "rack_north", "kind": "rack", "x": 240, "y": 430, "w": 120, "h": 50},
+    {"name": "rack_south", "kind": "rack", "x": 240, "y": 80, "w": 120, "h": 50}
+  ],
+  "actors": [
+    {"name": "worker1", "radius": 14, "speed": 30, "path": [{"x": 200, "y": 520}, {"x": 520, "y": 520}]},
+    {"name": "worker2", "radius": 14, "speed": 22, "path": [{"x": 500, "y": 40}, {"x": 180, "y": 40}]}
+  ],
+  "walls": [
+    {"name": "south", "kind": "wall", "x": -30, "y": -30, "w": 860, "h": 30},
+    {"name": "north", "kind": "wall", "x": -30, "y": 600, "w": 860, "h": 30},
+    {"name": "west", "kind": "wall", "x": -30, "y": -30, "w": 30, "h": 660},
+    {"name": "east", "kind": "wall", "x": 800, "y": -30, "w": 30, "h": 660}
+  ],
+  "zones": [
+    {"name": "Factory floor", "x": 0, "y": 0, "w": 800, "h": 600, "floor": "concrete", "tint": "#64748b", "label_at": {"x": 600, "y": 570}},
+    {"name": "Charging bay", "x": 20, "y": 250, "w": 120, "h": 100, "floor": "epoxy", "tint": "#16a34a", "label_at": {"x": 80, "y": 258}},
+    {"name": "Receiving", "x": 170, "y": 230, "w": 140, "h": 140, "floor": "epoxy", "tint": "#2563eb", "label_at": {"x": 240, "y": 238}},
+    {"name": "Assembly", "x": 360, "y": 230, "w": 140, "h": 140, "floor": "epoxy", "tint": "#d97706", "label_at": {"x": 430, "y": 238}}
+  ],
+  "decor": [
+    {"kind": "lane", "x": 40, "y": 299, "w": 440, "h": 2},
+    {"kind": "pad", "x": 200, "y": 270, "w": 60, "h": 60, "label": "Pickup"},
+    {"kind": "pad", "x": 390, "y": 270, "w": 60, "h": 60, "label": "Drop"},
+    {"kind": "conveyor", "x": 190, "y": 338, "w": 100, "h": 22, "label": "Inbound"},
+    {"kind": "conveyor", "x": 380, "y": 338, "w": 100, "h": 22, "label": "Outbound"},
+    {"kind": "crate", "x": 205, "y": 342, "w": 16, "h": 14},
+    {"kind": "crate", "x": 240, "y": 342, "w": 16, "h": 14},
+    {"kind": "crate", "x": 395, "y": 342, "w": 16, "h": 14},
+    {"kind": "shelfbox", "x": 252, "y": 438, "w": 22, "h": 16},
+    {"kind": "shelfbox", "x": 290, "y": 450, "w": 22, "h": 18},
+    {"kind": "shelfbox", "x": 326, "y": 440, "w": 22, "h": 16},
+    {"kind": "shelfbox", "x": 254, "y": 90, "w": 22, "h": 16},
+    {"kind": "shelfbox", "x": 296, "y": 100, "w": 24, "h": 18},
+    {"kind": "pallet", "x": 600, "y": 400, "w": 80, "h": 70},
+    {"kind": "pallet", "x": 620, "y": 120, "w": 80, "h": 70},
+    {"kind": "pallet", "x": 700, "y": 400, "w": 60, "h": 70},
+    {"kind": "hazard", "x": 560, "y": 250, "w": 120, "h": 100, "label": "No parking"},
+    {"kind": "rolldoor", "x": 770, "y": 230, "w": 30, "h": 140, "label": "Dock door"},
+    {"kind": "sign", "x": 40, "y": 560, "w": 170, "h": 18, "label": "WAREHOUSE A"}
+  ]
+}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+  <h2 class="mb-3 text-lg font-semibold">Logs and incidents</h2>
+  <div id="log-tables" class="space-y-4 text-sm"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

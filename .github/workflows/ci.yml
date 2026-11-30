@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check server sim tools tests
+      - name: Mypy
+        run: mypy server/core server/logic
+      - name: Config mirrors
+        run: python tools/gen_config.py --check
+      - name: Tests
+        run: python -m pytest
+
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Parity
+        run: node tests/js/parity.mjs
+      - name: Tailwind
+        run: |
+          curl -fsSL -o tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.17/tailwindcss-linux-x64
+          chmod +x tailwindcss
+          ./tailwindcss -c tailwind.config.js -i dashboard/static/css/input.css -o /tmp/app.css --minify
+          diff -q /tmp/app.css dashboard/static/css/app.css
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -f deploy/Dockerfile .

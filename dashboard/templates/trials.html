@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-lg font-semibold">Trials and evidence</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      <label class="flex items-center gap-2 text-xs text-slate-400">Show
+        <select id="trial-source" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm text-slate-100">
+          <option value="all" selected>All</option>
+          <option value="real">Hardware (real)</option>
+          <option value="sim">Simulation</option>
+        </select>
+      </label>
+      <a class="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-800" href="/api/v1/trials/export.csv?source=all">Export CSV</a>
+    </div>
+  </div>
+  <div id="trial-summary" class="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+  <p class="mb-3 text-sm text-slate-400">T1, T2, T3 and T6 stay pending until a robot session records them. Simulation rows come from <span class="font-mono text-slate-300">python tools/run_software_trials.py</span>, which writes to this server's database. Sim numbers are never copied into hardware rows.</p>
+  <div id="trial-table" class="overflow-x-auto text-sm text-slate-400">Loading&hellip;</div>
+  <details class="mt-4">
+    <summary class="cursor-pointer text-xs uppercase tracking-wide text-slate-500">Report as Markdown</summary>
+    <pre id="trial-report" class="mt-2 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs text-slate-300"></pre>
+  </details>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

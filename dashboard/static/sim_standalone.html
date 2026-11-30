@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot · Simulator</title>
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;clip:rect(0,0,0,0);border-width:0;white-space:nowrap}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.\!visible{visibility:visible!important}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-4{bottom:1rem}.left-0{left:0}.left-2{left:.5rem}.left-4{left:1rem}.top-0{top:0}.top-2{top:.5rem}.top-\[52px\]{top:52px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-\[43\/33\]{aspect-ratio:43/33}.aspect-video{aspect-ratio:16/9}.h-10{height:2.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-32{height:8rem}.h-48{height:12rem}.h-\[calc\(100vh-52px\)\]{height:calc(100vh - 52px)}.h-full{height:100%}.max-h-48{max-height:12rem}.max-h-80{max-height:20rem}.max-h-96{max-height:24rem}.max-h-\[28rem\]{max-height:28rem}.max-h-\[420px\]{max-height:420px}.min-h-\[220px\]{min-height:220px}.min-h-\[2rem\]{min-height:2rem}.min-h-full{min-height:100%}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-40{width:10rem}.w-52{width:13rem}.w-64{width:16rem}.w-80{width:20rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[28rem\]{min-width:28rem}.max-w-\[calc\(100vw-2rem\)\]{max-width:calc(100vw - 2rem)}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-\[6\.5rem_1fr\]{grid-template-columns:6.5rem 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/50{border-color:rgba(245,158,11,.5)}.border-amber-500\/60{border-color:rgba(245,158,11,.6)}.border-cyan-500{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.border-cyan-500\/60{border-color:rgba(6,182,212,.6)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-emerald-500\/60{border-color:rgba(16,185,129,.6)}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-red-500\/50{border-color:rgba(239,68,68,.5)}.border-red-500\/60{border-color:rgba(239,68,68,.6)}.border-sky-500\/50{border-color:rgba(14,165,233,.5)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-amber-950\/30{background-color:rgba(69,26,3,.3)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-cyan-700{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-red-500\/15{background-color:rgba(239,68,68,.15)}.bg-red-500\/20{background-color:rgba(239,68,68,.2)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-red-950\/40{background-color:rgba(69,10,10,.4)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/95{background-color:rgba(15,23,42,.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-slate-950\/95{background-color:rgba(2,6,23,.95)}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191/var(--tw-bg-opacity,1))}.object-contain{-o-object-fit:contain;object-fit:contain}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem}.pt-3,.py-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-100\/80{color:hsla(48,96%,89%,.8)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254/var(--tw-text-opacity,1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-50{--tw-text-opacity:1;color:rgb(236 254 255/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226/var(--tw-text-opacity,1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-red-900\/40{--tw-shadow-color:rgba(127,29,29,.4);--tw-shadow:var(--tw-shadow-colored)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}body{font-family:Segoe UI,sans-serif}.uplot{background:transparent}.hover\:border-cyan-500:hover{--tw-border-opacity:1;border-color:rgb(6 182 212/var(--tw-border-opacity,1))}.hover\:border-red-400:hover{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.hover\:bg-cyan-600:hover{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-red-950\/40:hover{background-color:rgba(69,10,10,.4)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-red-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(252 165 165/var(--tw-ring-opacity,1))}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:p-4{padding:1rem}.md\:px-4{padding-left:1rem;padding-right:1rem}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-\[22rem_minmax\(0\2c 1fr\)\]{grid-template-columns:22rem minmax(0,1fr)}}@media (min-width:1280px){.xl\:col-span-2{grid-column:span 2/span 2}.xl\:col-span-3{grid-column:span 3/span 3}.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.xl\:grid-cols-\[minmax\(0\2c 1fr\)_21rem\]{grid-template-columns:minmax(0,1fr) 21rem}}
+</style>
+  <script>
+/* Generated by tools/gen_config.py. Do not edit. */
+const SHARED_CONFIG = {"ARRIVE_CM":40.0,"ARRIVE_HOLD_FRAMES":3,"ARUCO_DICT":"DICT_4X4_50","AVOID_HOLD_MS":600,"AVOID_SPIN":0.8,"AVOID_STEER":0.8,"CAM_FOCAL_PX":320.0,"CENTER_CLEAR":0.4,"CMD_TTL_MS":1000,"DARK_FRAC":0.5,"DIST_STALE_MS":200,"EDGE_W":0.8,"FOV_DEG":70.0,"GLARE_SAT_FRAC":0.15,"HOME_MARKER_ID":0,"K_STEER":1.2,"K_TARGET":1.0,"MANUAL_TTL_MS":400,"MARKER_CENTER_TOL":0.15,"MARKER_SIZE_CM":15.0,"MAX_RANGE_CM":500.0,"MAX_SPIN":1.2,"MAX_V":0.4,"MISSION_DWELL_MS":1000,"MOTOR_HZ":50,"NONE_FAULT_MS":500,"PERSON_CLASS_W":1.5,"PWM_MIN":0.45,"ROBOT_RADIUS_CM":16.0,"SCENE_STALE_MS":1000,"SEARCH_SPIN":0.6,"SEARCH_TIMEOUT_MS":8000,"SENSOR_HZ":10,"SLOW_CM":60.0,"SLOW_FACTOR":0.5,"STOP_CM":30.0,"TRIM_L":1.0,"TRIM_R":1.0,"WHEEL_BASE_M":0.18,"YOLO_CONF":0.4,"YOLO_IMGSZ":320,"ZONE_BLOCKED":0.5,"ZONE_LOWER_FRAC":0.6};
+globalThis.SHARED_CONFIG = SHARED_CONFIG;
+const CONFIG_HASH = "ffdce3e2229440c4";
+globalThis.CONFIG_HASH = CONFIG_HASH;
+
+</script>
+  <script>
+/* Hand port of server/logic and server/core motion. Parity is checked against tests/vectors/golden.json. */
+(function (root) {
+  "use strict";
+
+  function clamp(value, lo, hi) {
+    if (value < lo) return lo;
+    if (value > hi) return hi;
+    return value;
+  }
+
+  function mergedCfg(raw) {
+    const cfg = Object.assign({}, root.SHARED_CONFIG || {});
+    if (raw) Object.assign(cfg, raw);
+    return cfg;
+  }
+
+  function ctxFrom(raw) {
+    const data = raw || {};
+    const clear = data.clear_since_ms;
+    return {
+      avoid_latched: !!data.avoid_latched,
+      avoid_side: data.avoid_side || "",
+      avoid_hold_until_ms: data.avoid_hold_until_ms || 0,
+      clear_since_ms: clear === undefined || clear === null ? -1 : clear,
+      last_e: data.last_e || 0,
+    };
+  }
+
+  function zonesOf(scene) {
+    if (!scene || !scene.zones) return null;
+    const z = scene.zones;
+    if (z.L === undefined || z.C === undefined || z.R === undefined) return null;
+    const nums = [Number(z.L), Number(z.C), Number(z.R)];
+    if (nums.some((n) => Number.isNaN(n))) return null;
+    return nums;
+  }
+
+  function sceneFresh(scene, staleMs) {
+    if (!scene || !zonesOf(scene)) return false;
+    return (scene.age_ms || 0) <= staleMs;
+  }
+
+  function selectMarker(scene, target) {
+    if (!scene) return null;
+    let pool = scene.markers;
+    if (!pool || !pool.length) pool = scene.marker ? [scene.marker] : [];
+    pool = pool.filter(Boolean);
+    if (!pool.length) return null;
+    if (target !== null && target !== undefined) {
+      for (const item of pool) {
+        if (Number(item.id) === Number(target)) return item;
+      }
+      return null;
+    }
+    return pool.slice().sort((a, b) => Math.abs(a.cx - 0.5) - Math.abs(b.cx - 0.5))[0];
+  }
+
+  function markerSteer(marker, kTarget) {
+    if (!marker) return null;
+    return clamp(kTarget * (Number(marker.cx ?? 0.5) - 0.5) * 2, -1, 1);
+  }
+
+  function approachSpeed(marker, cfg, cap) {
+    const maxV = Number(cfg.MAX_V);
+    const slowV = Number(cfg.SLOW_FACTOR) * maxV;
+    const arrive = Number(cfg.ARRIVE_CM);
+    const slowCm = Number(cfg.SLOW_CM);
+    let speed = maxV;
+    if (marker && marker.dist_cm !== undefined && marker.dist_cm !== null) {
+      const dist = Number(marker.dist_cm);
+      if (dist <= arrive) speed = slowV;
+      else {
+        const span = Math.max(slowCm - arrive, 1);
+        const mix = clamp((dist - arrive) / span, 0, 1);
+        speed = slowV + (maxV - slowV) * mix;
+      }
+    }
+    return Math.min(speed, cap);
+  }
+
+  const HOLD = new Set(["dwelling", "awaiting_confirm", "paused", "halted", "done", "cancelled", "failed", "idle_hold"]);
+  const MOVING = new Set(["moving", "searching", "returning", "assigned"]);
+  const KEEP_E = new Set(["R1_ESTOP", "R2_DIST_FAULT", "R2_DIST_STALE", "R3_DEADMAN", "R5_STOP_SPIN", "R_HOLD", "R9_SEARCH"]);
+
+  function command(v, e, spin, mode, ttl, flag, reason, armed) {
+    return { v, e, spin, mode, ttl_ms: ttl, safety_flag: flag, reason, armed };
+  }
+
+  function finish(cmd, ctx) {
+    if (Math.abs(cmd.spin) < 1e-12 && !KEEP_E.has(cmd.reason)) ctx = Object.assign({}, ctx, { last_e: cmd.e });
+    return [cmd, ctx];
+  }
+
+  function decide(inputs, ctxRaw) {
+    let ctx = ctxFrom(ctxRaw);
+    const cfg = mergedCfg(inputs.cfg);
+    const sensor = inputs.sensor || {};
+    const scene = inputs.scene;
+    const modeIn = inputs.mode || {};
+    const mission = inputs.mission || {};
+    const now = inputs.now_ms || 0;
+    const mode = modeIn.mode || "manual";
+    const armed = modeIn.armed === undefined ? true : !!modeIn.armed;
+    const ttl = Number(cfg.CMD_TTL_MS);
+    const maxV = Number(cfg.MAX_V);
+    const maxSpin = Number(cfg.MAX_SPIN);
+    const slowV = Number(cfg.SLOW_FACTOR) * maxV;
+    const stopCm = Number(cfg.STOP_CM);
+    const slowCm = Number(cfg.SLOW_CM);
+
+    if (mode === "estop" || !armed) return finish(command(0, 0, 0, "estop", ttl, "estop", "R1_ESTOP", false), ctx);
+
+    const dStatus = sensor.d_status || "fault";
+    const age = sensor.age_ms === undefined || sensor.age_ms === null ? 1e9 : Number(sensor.age_ms);
+    const distance = sensor.d === undefined || sensor.d === null ? null : Number(sensor.d);
+    if (dStatus === "fault" || age > Number(cfg.DIST_STALE_MS)) {
+      const fault = dStatus === "fault";
+      return finish(command(0, 0, 0, mode, ttl, fault ? "dist_fault" : "dist_stale", fault ? "R2_DIST_FAULT" : "R2_DIST_STALE", true), ctx);
+    }
+    if (mode === "manual") {
+      const manualAge = modeIn.manual_age_ms === undefined || modeIn.manual_age_ms === null ? 1e9 : Number(modeIn.manual_age_ms);
+      if (manualAge > Number(cfg.MANUAL_TTL_MS)) return finish(command(0, 0, 0, "manual", ttl, "manual_timeout", "R3_DEADMAN", true), ctx);
+      return finish(command(clamp(Number(modeIn.manual_v || 0), -maxV, maxV), 0, clamp(Number(modeIn.manual_spin || 0), -maxSpin, maxSpin), "manual", ttl, "", "R3_MANUAL", true), ctx);
+    }
+
+    const fresh = sceneFresh(scene, Number(cfg.SCENE_STALE_MS));
+    const zones = fresh ? zonesOf(scene) : null;
+    const close = dStatus === "ok" && distance !== null && distance <= stopCm;
+    if (close) {
+      let spin = 0;
+      if (zones) {
+        const side = zones[0] <= zones[2] ? "L" : "R";
+        spin = clamp(side === "L" ? Number(cfg.AVOID_SPIN) : -Number(cfg.AVOID_SPIN), -maxSpin, maxSpin);
+      }
+      return finish(command(0, 0, spin, mode, ttl, "stop_zone", "R5_STOP_SPIN", true), ctx);
+    }
+    const quality = scene && typeof scene === "object" ? !!scene.quality_flag : false;
+    if (!fresh || quality) {
+      const reason = quality && fresh ? "R4_QUALITY" : "R4_SCENE_STALE";
+      return finish(command(slowV, clamp(ctx.last_e, -1, 1), 0, mode, ttl, reason === "R4_QUALITY" ? "quality" : "scene_stale", reason, true), ctx);
+    }
+
+    let next = ctx;
+    const zoneL = zones[0];
+    const zoneC = zones[1];
+    const zoneR = zones[2];
+    if (next.avoid_latched) {
+      if (zoneC < Number(cfg.CENTER_CLEAR)) {
+        if (next.clear_since_ms < 0) next = Object.assign({}, next, { clear_since_ms: now });
+      } else if (next.clear_since_ms >= 0) next = Object.assign({}, next, { clear_since_ms: -1 });
+    }
+    const holdMs = Number(cfg.AVOID_HOLD_MS);
+    if (next.avoid_latched) {
+      const clearFor = next.clear_since_ms >= 0 ? now - next.clear_since_ms : -1;
+      if (now >= next.avoid_hold_until_ms && clearFor >= holdMs) {
+        next = Object.assign({}, next, { avoid_latched: false, avoid_side: "", clear_since_ms: -1, avoid_hold_until_ms: 0 });
+      }
+    }
+    if (!next.avoid_latched && zoneC >= Number(cfg.ZONE_BLOCKED)) {
+      next = Object.assign({}, next, {
+        avoid_latched: true,
+        avoid_side: zoneL <= zoneR ? "L" : "R",
+        avoid_hold_until_ms: now + holdMs,
+        clear_since_ms: -1,
+      });
+    }
+    if (next.avoid_latched) {
+      const side = next.avoid_side || (zoneL <= zoneR ? "L" : "R");
+      const steer = clamp(side === "L" ? -Number(cfg.AVOID_STEER) : Number(cfg.AVOID_STEER), -1, 1);
+      return finish(command(slowV, steer, 0, mode, ttl, "avoid", "R6_AVOID", true), next);
+    }
+
+    const active = !!mission.active;
+    const phase = mission.phase || "idle";
+    const target = active ? mission.target_marker : null;
+    const trackMarker = active ? selectMarker(scene, target) : null;
+    const cruiseMarker = selectMarker(scene, null);
+    if (active && HOLD.has(phase)) return finish(command(0, 0, 0, mode, ttl, "hold", "R_HOLD", true), next);
+
+    let speedCap = maxV;
+    let capped = false;
+    const near = dStatus === "ok" && distance !== null && distance <= slowCm;
+    if (dStatus === "far" || near) {
+      speedCap = slowV;
+      capped = true;
+    }
+    if (active && MOVING.has(phase)) {
+      if (trackMarker) {
+        const steer = markerSteer(trackMarker, Number(cfg.K_TARGET)) || 0;
+        return finish(command(approachSpeed(trackMarker, cfg, speedCap), steer, 0, mode, ttl, capped ? "slow" : "", capped ? "R7_SLOW" : "R8_TRACK", true), next);
+      }
+      return finish(command(0, 0, clamp(Number(cfg.SEARCH_SPIN), -maxSpin, maxSpin), mode, ttl, "", "R9_SEARCH", true), next);
+    }
+    const steer = markerSteer(cruiseMarker, Number(cfg.K_TARGET)) || 0;
+    return finish(command(speedCap, steer, 0, mode, ttl, capped ? "slow" : "", capped ? "R7_SLOW" : "R9_CRUISE", true), next);
+  }
+
+  function zoneScore(edge, yolo, edgeW) {
+    return clamp(Math.max(Number(edge), Number(edgeW) * Number(yolo)), 0, 1);
+  }
+
+  function wheelSpeeds(v, e, spin, cfg) {
+    cfg = mergedCfg(cfg);
+    const maxV = Number(cfg.MAX_V);
+    const half = Number(cfg.WHEEL_BASE_M) / 2;
+    let left;
+    let right;
+    if (Math.abs(spin) > 1e-9) {
+      left = -spin * half;
+      right = spin * half;
+    } else {
+      left = v * (1 + Number(cfg.K_STEER) * e);
+      right = v * (1 - Number(cfg.K_STEER) * e);
+    }
+    return [clamp(left, -maxV, maxV), clamp(right, -maxV, maxV)];
+  }
+
+  function wrapAngle(theta) {
+    const tau = Math.PI * 2;
+    theta = theta % tau;
+    if (theta > Math.PI) theta -= tau;
+    else if (theta <= -Math.PI) theta += tau;
+    return theta;
+  }
+
+  function integratePose(pose, v, e, spin, dt, cfg) {
+    const wheels = wheelSpeeds(v, e, spin, cfg);
+    const base = Number(mergedCfg(cfg).WHEEL_BASE_M);
+    const linear = (wheels[0] + wheels[1]) / 2;
+    const omega = base ? (wheels[1] - wheels[0]) / base : 0;
+    const mid = pose.theta + (omega * dt) / 2;
+    return {
+      x: pose.x + linear * Math.cos(mid) * dt,
+      y: pose.y + linear * Math.sin(mid) * dt,
+      theta: wrapAngle(pose.theta + omega * dt),
+    };
+  }
+
+  function integrateCm(poseCm, v, e, spin, dt, cfg) {
+    const pose = integratePose({ x: poseCm.x / 100, y: poseCm.y / 100, theta: poseCm.theta }, v, e, spin, dt, cfg);
+    return { x: pose.x * 100, y: pose.y * 100, theta: pose.theta };
+  }
+
+  function integrateWheelsCm(poseCm, left, right, dt, cfg) {
+    const base = Number(mergedCfg(cfg).WHEEL_BASE_M);
+    const linear = (left + right) / 2;
+    const omega = base ? (right - left) / base : 0;
+    const mid = poseCm.theta + (omega * dt) / 2;
+    return {
+      x: poseCm.x + linear * 100 * Math.cos(mid) * dt,
+      y: poseCm.y + linear * 100 * Math.sin(mid) * dt,
+      theta: wrapAngle(poseCm.theta + omega * dt),
+    };
+  }
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function enterStep(mission, now, cfg) {
+    const steps = mission.steps;
+    if (mission.index >= steps.length) {
+      if (mission.loop && steps.length) mission.index = 0;
+      else {
+        Object.assign(mission, { phase: "done", active: false, target_marker: null, result: "done", dwell_left_ms: 0, search_left_ms: 0, arrive_count: 0, updated_ms: now });
+        return mission;
+      }
+    }
+    const step = steps[mission.index];
+    mission.arrive_count = 0;
+    mission.target_marker = step.marker_id;
+    mission.search_left_ms = 0;
+    if (step.kind === "go") {
+      mission.phase = Number(step.marker_id) === Number(cfg.HOME_MARKER_ID) ? "returning" : "moving";
+      mission.dwell_left_ms = 0;
+    } else if (step.kind === "wait_confirm") {
+      mission.phase = "awaiting_confirm";
+      mission.dwell_left_ms = 0;
+    } else if (step.kind === "wait_dwell") {
+      mission.phase = "dwelling";
+      mission.dwell_left_ms = step.dwell_ms || Number(cfg.MISSION_DWELL_MS);
+    } else {
+      mission.phase = "moving";
+      mission.dwell_left_ms = 0;
+    }
+    mission.updated_ms = now;
+    return mission;
+  }
+
+  function makeMission(type, markers, now, dwellMs, homeId, missionId, cfg, loopFlag) {
+    cfg = mergedCfg(cfg);
+    const dwell = dwellMs === undefined || dwellMs === null ? Number(cfg.MISSION_DWELL_MS) : Number(dwellMs);
+    const home = homeId === undefined || homeId === null ? Number(cfg.HOME_MARKER_ID) : Number(homeId);
+    const kind = String(type || "").toLowerCase();
+    let steps = [];
+    let loop = false;
+    if (kind === "transport") {
+      steps = [
+        { kind: "go", marker_id: Number(markers[0]) },
+        { kind: "wait_confirm", marker_id: Number(markers[0]) },
+        { kind: "go", marker_id: Number(markers[1]) },
+        { kind: "wait_dwell", marker_id: Number(markers[1]), dwell_ms: dwell },
+        { kind: "go", marker_id: home },
+      ];
+    } else if (kind === "delivery") {
+      steps = [
+        { kind: "go", marker_id: Number(markers[0]) },
+        { kind: "wait_dwell", marker_id: Number(markers[0]), dwell_ms: dwell },
+        { kind: "go", marker_id: home },
+      ];
+    } else if (kind === "goto") {
+      steps = markers.map((marker) => ({ kind: "go", marker_id: Number(marker) }));
+      loop = !!loopFlag;
+    } else if (kind === "patrol") {
+      steps = markers.map((marker) => ({ kind: "go", marker_id: Number(marker) }));
+      loop = true;
+    }
+    const mission = {
+      id: missionId || "",
+      type: kind,
+      steps,
+      index: 0,
+      phase: "assigned",
+      target_marker: null,
+      dwell_left_ms: 0,
+      search_left_ms: 0,
+      arrive_count: 0,
+      active: true,
+      loop,
+      paused_from: "",
+      result: "",
+      updated_ms: now,
+    };
+    return enterStep(mission, now, cfg);
+  }
+
+  function advance(mission, snap, dtMs, now, cfg) {
+    cfg = mergedCfg(cfg);
+    mission = clone(mission);
+    snap = snap || {};
+    const events = [];
+    if (!mission.active) return [mission, events];
+    if (snap.estop) {
+      Object.assign(mission, { phase: "halted", active: false, result: "halted", updated_ms: now });
+      events.push("halted");
+      return [mission, events];
+    }
+    if (mission.phase === "paused") return [mission, events];
+    if (mission.phase === "dwelling") {
+      mission.dwell_left_ms -= dtMs;
+      if (mission.dwell_left_ms <= 0) {
+        events.push("dwell_done");
+        mission.index += 1;
+        enterStep(mission, now, cfg);
+        events.push("phase:" + mission.phase);
+      }
+      mission.updated_ms = now;
+      return [mission, events];
+    }
+    if (mission.phase === "awaiting_confirm") {
+      if (snap.confirm) {
+        events.push("confirmed");
+        mission.index += 1;
+        enterStep(mission, now, cfg);
+        events.push("phase:" + mission.phase);
+      }
+      mission.updated_ms = now;
+      return [mission, events];
+    }
+    if (["moving", "searching", "returning", "assigned"].includes(mission.phase)) {
+      const marker = snap.marker;
+      const target = mission.target_marker;
+      const visible = !!(marker && target !== null && target !== undefined && Number(marker.id) === Number(target));
+      if (visible) {
+        const centered = Math.abs(Number(marker.cx ?? 0.5) - 0.5) <= Number(cfg.MARKER_CENTER_TOL);
+        const close = marker.dist_cm !== undefined && marker.dist_cm !== null && Number(marker.dist_cm) <= Number(cfg.ARRIVE_CM);
+        mission.arrive_count = centered && close ? Number(mission.arrive_count) + 1 : 0;
+      } else mission.arrive_count = 0;
+      if (Number(mission.arrive_count) >= Number(cfg.ARRIVE_HOLD_FRAMES)) {
+        events.push("arrived");
+        mission.index += 1;
+        enterStep(mission, now, cfg);
+        events.push("phase:" + mission.phase);
+        mission.updated_ms = now;
+        return [mission, events];
+      }
+      if (!visible) {
+        if (mission.phase !== "searching") {
+          mission.phase = "searching";
+          mission.search_left_ms = Number(cfg.SEARCH_TIMEOUT_MS);
+          events.push("searching");
+        } else {
+          mission.search_left_ms -= dtMs;
+          if (mission.search_left_ms <= 0) {
+            Object.assign(mission, { phase: "failed", active: false, result: "search_timeout" });
+            events.push("failed");
+          }
+        }
+      } else if (mission.phase === "searching") {
+        mission.phase = Number(target) === Number(cfg.HOME_MARKER_ID) ? "returning" : "moving";
+        events.push(mission.phase);
+      }
+      mission.updated_ms = now;
+      return [mission, events];
+    }
+    mission.updated_ms = now;
+    return [mission, events];
+  }
+
+  root.RobotLogic = {
+    decide,
+    selectMarker,
+    zoneScore,
+    wheelSpeeds,
+    integratePose,
+    integrateCm,
+    integrateWheelsCm,
+    makeMission,
+    advance,
+    wrapAngle,
+    mergedCfg,
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+  <script>
+/* Geometry and one simulation tick. Port of sim/world.py. */
+(function (root) {
+  "use strict";
+  const Logic = () => root.RobotLogic;
+
+  function hypot(x, y) {
+    return Math.hypot(x, y);
+  }
+
+  function wrap(theta) {
+    return Logic().wrapAngle(theta);
+  }
+
+  function resolveStart(scenario) {
+    const robot = Object.assign({}, scenario.robot);
+    if (robot.face_marker !== undefined && robot.face_marker !== null) {
+      const marker = scenario.markers.find((item) => Number(item.id) === Number(robot.face_marker));
+      robot.theta = Math.atan2(marker.y - robot.y, marker.x - robot.x);
+    }
+    return { x: Number(robot.x), y: Number(robot.y), theta: Number(robot.theta) };
+  }
+
+  function rects(scenario) {
+    return (scenario.obstacles || []).concat(scenario.walls || []);
+  }
+
+  function actorPosition(actor, t) {
+    const path = actor.path;
+    if (path.length === 1) return { x: path[0].x, y: path[0].y };
+    const lengths = [];
+    let total = 0;
+    for (let i = 0; i < path.length - 1; i += 1) {
+      const length = hypot(path[i + 1].x - path[i].x, path[i + 1].y - path[i].y);
+      lengths.push(length);
+      total += length;
+    }
+    if (total < 1e-6) return { x: path[0].x, y: path[0].y };
+    let dist = (t * actor.speed) % (total * 2);
+    if (dist > total) dist = total * 2 - dist;
+    let walked = 0;
+    for (let i = 0; i < lengths.length; i += 1) {
+      const length = lengths[i];
+      if (walked + length >= dist) {
+        const frac = length === 0 ? 0 : (dist - walked) / length;
+        return {
+          x: path[i].x + (path[i + 1].x - path[i].x) * frac,
+          y: path[i].y + (path[i + 1].y - path[i].y) * frac,
+        };
+      }
+      walked += length;
+    }
+    return { x: path[path.length - 1].x, y: path[path.length - 1].y };
+  }
+
+  function rayRect(ox, oy, dx, dy, rect) {
+    const x = rect.x;
+    const y = rect.y;
+    const w = rect.w;
+    const h = rect.h;
+    const invDx = Math.abs(dx) < 1e-12 ? 1e12 : 1 / dx;
+    const invDy = Math.abs(dy) < 1e-12 ? 1e12 : 1 / dy;
+    const tx1 = (x - ox) * invDx;
+    const tx2 = (x + w - ox) * invDx;
+    const ty1 = (y - oy) * invDy;
+    const ty2 = (y + h - oy) * invDy;
+    const tmin = Math.max(Math.min(tx1, tx2), Math.min(ty1, ty2));
+    const tmax = Math.min(Math.max(tx1, tx2), Math.max(ty1, ty2));
+    if (tmax < 0 || tmin > tmax) return null;
+    const hit = tmin >= 0 ? tmin : tmax;
+    return hit < 0 ? null : hit;
+  }
+
+  function rayCircle(ox, oy, dx, dy, cx, cy, radius) {
+    const fx = ox - cx;
+    const fy = oy - cy;
+    const b = 2 * (fx * dx + fy * dy);
+    const c = fx * fx + fy * fy - radius * radius;
+    const disc = b * b - 4 * c;
+    if (disc < 0) return null;
+    const root = Math.sqrt(disc);
+    const t1 = (-b - root) / 2;
+    const t2 = (-b + root) / 2;
+    const hit = t1 >= 0 ? t1 : t2;
+    return hit < 0 ? null : hit;
+  }
+
+  function cast(ox, oy, angle, scenario, t, maxDist) {
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    let best = null;
+    for (const rect of rects(scenario)) {
+      const hit = rayRect(ox, oy, dx, dy, rect);
+      if (hit !== null && hit <= maxDist && (best === null || hit < best)) best = hit;
+    }
+    for (const actor of scenario.actors || []) {
+      const pos = actorPosition(actor, t);
+      const hit = rayCircle(ox, oy, dx, dy, pos.x, pos.y, actor.radius);
+      if (hit !== null && hit <= maxDist && (best === null || hit < best)) best = hit;
+    }
+    return best;
+  }
+
+  function zoneFromDistance(distance) {
+    if (distance === null || distance > 120) return 0;
+    if (distance < 40) return 1;
+    return (120 - distance) / 120;
+  }
+
+  function sense(pose, scenario, t, cfg) {
+    const fov = (Number(cfg.FOV_DEG) * Math.PI) / 180;
+    const maxRange = Number(cfg.MAX_RANGE_CM);
+    const zones = {};
+    let center = null;
+    for (const [name, offset] of [["L", fov / 3], ["C", 0], ["R", -fov / 3]]) {
+      const hit = cast(pose.x, pose.y, pose.theta + offset, scenario, t, maxRange);
+      zones[name] = zoneFromDistance(hit);
+      if (name === "C") center = hit;
+    }
+    const sensor = center === null ? { d: null, d_status: "far", age_ms: 0 } : { d: center, d_status: "ok", age_ms: 0 };
+    const visible = [];
+    for (const marker of scenario.markers || []) {
+      const dx = marker.x - pose.x;
+      const dy = marker.y - pose.y;
+      const dist = hypot(dx, dy);
+      let cx;
+      if (dist < 8) cx = 0.5;
+      else {
+        const bearing = wrap(Math.atan2(dy, dx) - pose.theta);
+        if (Math.abs(bearing) > fov / 2) continue;
+        const occluded = cast(pose.x, pose.y, pose.theta + bearing, scenario, t, dist - 1);
+        if (occluded !== null && occluded < dist - 1) continue;
+        cx = Math.min(1, Math.max(0, 0.5 - bearing / fov));
+      }
+      visible.push({
+        id: Number(marker.id),
+        cx,
+        dist_cm: dist,
+        w: (Number(cfg.MARKER_SIZE_CM) * Number(cfg.CAM_FOCAL_PX)) / Math.max(dist, 1),
+      });
+    }
+    let primary = null;
+    if (visible.length) {
+      primary = visible.slice().sort((a, b) => Math.abs(a.cx - 0.5) - Math.abs(b.cx - 0.5) || a.dist_cm - b.dist_cm)[0];
+    }
+    return { sensor, scene: { age_ms: 0, zones, marker: primary, markers: visible, quality_flag: false } };
+  }
+
+  function hitsRect(cx, cy, radius, rect) {
+    const nx = Math.min(Math.max(cx, rect.x), rect.x + rect.w);
+    const ny = Math.min(Math.max(cy, rect.y), rect.y + rect.h);
+    const dx = cx - nx;
+    const dy = cy - ny;
+    return dx * dx + dy * dy < radius * radius;
+  }
+
+  function collisionReport(pose, scenario, t, cfg) {
+    const radius = Number(cfg.ROBOT_RADIUS_CM);
+    let count = 0;
+    let tables = 0;
+    for (const rect of rects(scenario)) {
+      if (hitsRect(pose.x, pose.y, radius, rect)) {
+        count += 1;
+        if (rect.kind === "table") tables += 1;
+      }
+    }
+    for (const actor of scenario.actors || []) {
+      const pos = actorPosition(actor, t);
+      if (hypot(pose.x - pos.x, pose.y - pos.y) < radius + actor.radius) count += 1;
+    }
+    return { count, tables };
+  }
+
+  function blankFirmware() {
+    return { offset_ms: 0, cmd: null, estop: false, wifi_lost_since: -1, ack_seq: 0, none_since: -1 };
+  }
+
+  function firmwareOutputs(model, localMs, sensor, wifiOk, cfg) {
+    const stopped = (reason) => ({ v: 0, e: 0, spin: 0, stopped: true, reason });
+    if (model.estop || !(model.cmd || {}).armed) return stopped("estop");
+    if (!wifiOk) {
+      if (model.wifi_lost_since < 0) model.wifi_lost_since = localMs;
+      if (localMs - model.wifi_lost_since > 1000) return stopped("wifi");
+    } else model.wifi_lost_since = -1;
+    if (!model.cmd) return stopped("no_command");
+    const corrected = localMs + model.offset_ms;
+    const ttl = model.cmd.ttl_ms || Number(cfg.CMD_TTL_MS);
+    if (corrected - (model.cmd.issued_ms || 0) >= ttl) return stopped("ttl");
+    if ((sensor.d_status || "ok") === "fault") return stopped("sensor_fault");
+    let speed = Number(model.cmd.v || 0);
+    const steer = Number(model.cmd.e || 0);
+    const spin = Number(model.cmd.spin || 0);
+    if (sensor.d_status === "ok" && sensor.d !== null && sensor.d !== undefined && Number(sensor.d) <= Number(cfg.STOP_CM)) {
+      if (Math.abs(spin) < 1e-9 && speed > 0) speed = 0;
+    }
+    const moving = Math.abs(speed) > 1e-9 || Math.abs(spin) > 1e-9;
+    return { v: speed, e: steer, spin, stopped: !moving, reason: moving ? "execute" : "idle" };
+  }
+
+  function applyCommand(model, cmd, localMs) {
+    if (cmd.server_time_ms !== undefined) {
+      const sample = Number(cmd.server_time_ms) - localMs;
+      model.offset_ms = 0.9 * model.offset_ms + 0.1 * sample;
+    }
+    model.cmd = Object.assign({}, cmd);
+    model.estop = !cmd.armed;
+    if (cmd.cmd_seq !== undefined) model.ack_seq = cmd.cmd_seq;
+  }
+
+  function initialState(scenario, mission, cfg) {
+    cfg = Logic().mergedCfg(cfg);
+    return {
+      pose: resolveStart(scenario),
+      t_s: 0,
+      now_ms: 0,
+      local_ms: 0,
+      dt_ms: 100,
+      ctx: { avoid_latched: false, avoid_side: "", avoid_hold_until_ms: 0, clear_since_ms: -1, last_e: 0 },
+      mission: JSON.parse(JSON.stringify(mission)),
+      mode: { mode: "auto", armed: true, manual_v: 0, manual_spin: 0, manual_age_ms: 0 },
+      fw: blankFirmware(),
+      v_act: 0,
+      spin_act: 0,
+      cmd_seq: 0,
+      auto_confirm: true,
+      wifi_ok: true,
+      force_sensor: null,
+      latency_ms: 0,
+      collisions: 0,
+      table_hits: 0,
+      estops: 0,
+      stops: 0,
+      min_clearance: 1e9,
+      last_reason: "",
+      events: [],
+    };
+  }
+
+  function step(state, scenario, cfg) {
+    cfg = Logic().mergedCfg(cfg);
+    state = JSON.parse(JSON.stringify(state));
+    const sensed = sense(state.pose, scenario, state.t_s, cfg);
+    if (state.scene_age_ms) sensed.scene.age_ms = Number(state.scene_age_ms);
+    if (state.force_sensor) sensed.sensor = Object.assign({}, state.force_sensor);
+    const mission0 = state.mission || { active: false, phase: "idle", target_marker: null };
+    const target = mission0.active ? mission0.target_marker : null;
+    const snap = {
+      marker: Logic().selectMarker(sensed.scene, target),
+      confirm: false,
+      estop: !state.mode.armed || state.mode.mode === "estop",
+    };
+    if (state.auto_confirm && mission0.phase === "awaiting_confirm") snap.confirm = true;
+    const advanced = Logic().advance(mission0, snap, state.dt_ms, state.now_ms, cfg);
+    const mission = advanced[0];
+    const inputs = {
+      sensor: sensed.sensor,
+      scene: sensed.scene,
+      mode: state.mode,
+      mission: { active: !!mission.active, phase: mission.phase || "idle", target_marker: mission.target_marker },
+      now_ms: state.now_ms,
+      cfg,
+    };
+    const decided = Logic().decide(inputs, state.ctx);
+    const payload = Object.assign({}, decided[0]);
+    state.cmd_seq += 1;
+    payload.cmd_seq = state.cmd_seq;
+    payload.ttl_ms = Number(cfg.CMD_TTL_MS);
+    payload.server_time_ms = state.now_ms;
+    payload.issued_ms = state.now_ms - (state.latency_ms || 0);
+    const model = state.fw;
+    applyCommand(model, payload, state.local_ms);
+    const executed = firmwareOutputs(model, state.local_ms, sensed.sensor, state.wifi_ok !== false, cfg);
+    const dt = state.dt_ms / 1000;
+    const alpha = 1 - Math.exp(-dt / 0.08);
+    const half = Number(cfg.WHEEL_BASE_M) / 2;
+    let leftNow = state.v_act - state.spin_act * half;
+    let rightNow = state.v_act + state.spin_act * half;
+    const goal = Logic().wheelSpeeds(executed.v, executed.e, executed.spin, cfg);
+    leftNow += alpha * (goal[0] - leftNow);
+    rightNow += alpha * (goal[1] - rightNow);
+    const vAct = (leftNow + rightNow) / 2;
+    const spinAct = half ? (rightNow - leftNow) / (2 * half) : 0;
+    const pose = Logic().integrateWheelsCm(state.pose, leftNow, rightNow, dt, cfg);
+    const t = state.t_s + dt;
+    const report = collisionReport(pose, scenario, t, cfg);
+    const clearance = sensed.sensor.d === null ? Number(cfg.MAX_RANGE_CM) : sensed.sensor.d;
+    state.pose = pose;
+    state.t_s = t;
+    state.now_ms += state.dt_ms;
+    state.local_ms += state.dt_ms;
+    state.ctx = decided[1];
+    state.mission = mission;
+    state.fw = model;
+    state.v_act = vAct;
+    state.spin_act = spinAct;
+    state.collisions += report.count;
+    state.table_hits += report.tables;
+    state.estops += payload.reason === "R1_ESTOP" || executed.reason === "estop" ? 1 : 0;
+    state.stops += payload.reason === "R5_STOP_SPIN" ? 1 : 0;
+    state.min_clearance = Math.min(state.min_clearance, clearance);
+    state.last_reason = payload.reason;
+    state.last_executed = executed;
+    state.events = advanced[1];
+    return state;
+  }
+
+  root.RobotWorld = { resolveStart, sense, step, initialState, cast, actorPosition };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+  
+  
+  
+  
+<script>
+(function () {
+  const toast = (message) => {
+    const box = document.getElementById("toasts");
+    if (!box) return;
+    const item = document.createElement("div");
+    item.className = "pointer-events-auto rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100";
+    item.textContent = message;
+    box.append(item);
+    setTimeout(() => item.remove(), 4000);
+  };
+  const hooks = { estop: null };
+  const estop = () => { if (hooks.estop) hooks.estop(); };
+  globalThis.RobotClient = { toast, estop, hooks, api: async () => { throw new Error("offline"); }, clock: () => {} };
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("global-estop");
+    if (button) button.addEventListener("click", estop);
+    const tick = () => document.querySelectorAll("[data-clock]").forEach((n) => { n.textContent = new Date().toLocaleTimeString(); });
+    tick();
+    setInterval(tick, 1000);
+  });
+  document.addEventListener("keydown", (event) => {
+    const typing = event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName);
+    if (event.key === "Escape" || (event.code === "Space" && !typing)) {
+      event.preventDefault();
+      estop();
+    }
+  });
+})();
+</script>
+<script>globalThis.SIM_SCENARIOS = {"factory": {"name": "factory", "title": "Factory floor", "theme": "factory", "width": 800, "height": 600, "cargo": {"kind": "crate", "label": "Parts"}, "robot": {"x": 80, "y": 300, "theta": 0, "face_marker": 1}, "markers": [{"id": 0, "x": 80, "y": 300, "role": "home", "name": "Home"}, {"id": 1, "x": 230, "y": 300, "role": "pickup", "name": "Pickup"}, {"id": 2, "x": 420, "y": 300, "role": "drop", "name": "Drop"}], "obstacles": [{"name": "rack_north", "kind": "rack", "x": 240, "y": 430, "w": 120, "h": 50}, {"name": "rack_south", "kind": "rack", "x": 240, "y": 80, "w": 120, "h": 50}], "actors": [{"name": "worker1", "radius": 14, "speed": 30, "path": [{"x": 200, "y": 520}, {"x": 520, "y": 520}]}, {"name": "worker2", "radius": 14, "speed": 22, "path": [{"x": 500, "y": 40}, {"x": 180, "y": 40}]}], "walls": [{"name": "south", "kind": "wall", "x": -30, "y": -30, "w": 860, "h": 30}, {"name": "north", "kind": "wall", "x": -30, "y": 600, "w": 860, "h": 30}, {"name": "west", "kind": "wall", "x": -30, "y": -30, "w": 30, "h": 660}, {"name": "east", "kind": "wall", "x": 800, "y": -30, "w": 30, "h": 660}], "zones": [{"name": "Factory floor", "x": 0, "y": 0, "w": 800, "h": 600, "floor": "concrete", "tint": "#64748b", "label_at": {"x": 600, "y": 570}}, {"name": "Charging bay", "x": 20, "y": 250, "w": 120, "h": 100, "floor": "epoxy", "tint": "#16a34a", "label_at": {"x": 80, "y": 258}}, {"name": "Receiving", "x": 170, "y": 230, "w": 140, "h": 140, "floor": "epoxy", "tint": "#2563eb", "label_at": {"x": 240, "y": 238}}, {"name": "Assembly", "x": 360, "y": 230, "w": 140, "h": 140, "floor": "epoxy", "tint": "#d97706", "label_at": {"x": 430, "y": 238}}], "decor": [{"kind": "lane", "x": 40, "y": 299, "w": 440, "h": 2}, {"kind": "pad", "x": 200, "y": 270, "w": 60, "h": 60, "label": "Pickup"}, {"kind": "pad", "x": 390, "y": 270, "w": 60, "h": 60, "label": "Drop"}, {"kind": "conveyor", "x": 190, "y": 338, "w": 100, "h": 22, "label": "Inbound"}, {"kind": "conveyor", "x": 380, "y": 338, "w": 100, "h": 22, "label": "Outbound"}, {"kind": "crate", "x": 205, "y": 342, "w": 16, "h": 14}, {"kind": "crate", "x": 240, "y": 342, "w": 16, "h": 14}, {"kind": "crate", "x": 395, "y": 342, "w": 16, "h": 14}, {"kind": "shelfbox", "x": 252, "y": 438, "w": 22, "h": 16}, {"kind": "shelfbox", "x": 290, "y": 450, "w": 22, "h": 18}, {"kind": "shelfbox", "x": 326, "y": 440, "w": 22, "h": 16}, {"kind": "shelfbox", "x": 254, "y": 90, "w": 22, "h": 16}, {"kind": "shelfbox", "x": 296, "y": 100, "w": 24, "h": 18}, {"kind": "pallet", "x": 600, "y": 400, "w": 80, "h": 70}, {"kind": "pallet", "x": 620, "y": 120, "w": 80, "h": 70}, {"kind": "pallet", "x": 700, "y": 400, "w": 60, "h": 70}, {"kind": "hazard", "x": 560, "y": 250, "w": 120, "h": 100, "label": "No parking"}, {"kind": "rolldoor", "x": 770, "y": 230, "w": 30, "h": 140, "label": "Dock door"}, {"kind": "sign", "x": 40, "y": 560, "w": 170, "h": 18, "label": "WAREHOUSE A"}]}, "restaurant": {"name": "restaurant", "title": "Restaurant", "theme": "restaurant", "width": 800, "height": 600, "cargo": {"kind": "dish", "label": "Dinner"}, "robot": {"x": 90, "y": 140, "theta": 0, "face_marker": 4}, "markers": [{"id": 0, "x": 90, "y": 140, "role": "home", "name": "Pass"}, {"id": 4, "x": 300, "y": 300, "role": "table", "name": "Table 1"}, {"id": 5, "x": 520, "y": 220, "role": "table", "name": "Table 2"}], "obstacles": [{"name": "table1", "kind": "table", "x": 260, "y": 360, "w": 80, "h": 70}, {"name": "table2", "kind": "table", "x": 480, "y": 280, "w": 80, "h": 70}, {"name": "door", "kind": "door", "x": 700, "y": 80, "w": 30, "h": 120}], "actors": [{"name": "waiter1", "radius": 14, "speed": 24, "path": [{"x": 180, "y": 540}, {"x": 620, "y": 540}]}, {"name": "waiter2", "radius": 14, "speed": 18, "path": [{"x": 640, "y": 500}, {"x": 640, "y": 160}]}], "walls": [{"name": "south", "kind": "wall", "x": -30, "y": -30, "w": 860, "h": 30}, {"name": "north", "kind": "wall", "x": -30, "y": 600, "w": 860, "h": 30}, {"name": "west", "kind": "wall", "x": -30, "y": -30, "w": 30, "h": 660}, {"name": "east", "kind": "wall", "x": 800, "y": -30, "w": 30, "h": 660}], "zones": [{"name": "Dining room", "x": 0, "y": 0, "w": 800, "h": 600, "floor": "wood", "tint": "#7c4a24", "label_at": {"x": 560, "y": 560}}, {"name": "Kitchen", "x": 0, "y": 0, "w": 210, "h": 270, "floor": "tile", "tint": "#cbd5e1", "label_at": {"x": 105, "y": 252}}, {"name": "Entrance", "x": 660, "y": 40, "w": 140, "h": 200, "floor": "mat", "tint": "#334155", "label_at": {"x": 730, "y": 222}}], "decor": [{"kind": "rug", "x": 210, "y": 330, "w": 260, "h": 190, "color": "#7f1d1d"}, {"kind": "fridge", "x": 14, "y": 14, "w": 52, "h": 40, "label": "Fridge"}, {"kind": "stove", "x": 74, "y": 14, "w": 76, "h": 40, "label": "Stove"}, {"kind": "sink", "x": 158, "y": 14, "w": 44, "h": 40, "label": "Sink"}, {"kind": "counter", "x": 14, "y": 214, "w": 130, "h": 28, "label": "Pass counter"}, {"kind": "window", "x": 300, "y": 592, "w": 90, "h": 8}, {"kind": "window", "x": 460, "y": 592, "w": 90, "h": 8}, {"kind": "window", "x": 620, "y": 592, "w": 90, "h": 8}, {"kind": "chair", "x": 238, "y": 380, "w": 18, "h": 30, "color": "#92400e"}, {"kind": "chair", "x": 344, "y": 380, "w": 18, "h": 30, "color": "#92400e"}, {"kind": "chair", "x": 275, "y": 434, "w": 30, "h": 18, "color": "#92400e"}, {"kind": "chair", "x": 458, "y": 296, "w": 18, "h": 30, "color": "#92400e"}, {"kind": "chair", "x": 564, "y": 296, "w": 18, "h": 30, "color": "#92400e"}, {"kind": "chair", "x": 500, "y": 354, "w": 30, "h": 18, "color": "#92400e"}, {"kind": "setting", "x": 270, "y": 372, "w": 60, "h": 46}, {"kind": "setting", "x": 490, "y": 290, "w": 60, "h": 50}, {"kind": "plant", "x": 756, "y": 548, "w": 30, "h": 30}, {"kind": "plant", "x": 20, "y": 548, "w": 30, "h": 30}, {"kind": "plant", "x": 756, "y": 300, "w": 28, "h": 28}, {"kind": "sign", "x": 330, "y": 560, "w": 140, "h": 18, "label": "RESTAURANT"}]}};</script>
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100" data-page="sim" data-auth="off" data-hash="ffdce3e2229440c4">
+  
+  <header class="sticky top-0 z-40 flex items-center gap-3 border-b border-slate-800 bg-slate-950/95 px-3 py-2 backdrop-blur md:px-4">
+    <div class="flex min-w-0 flex-col leading-tight">
+      <span class="text-[10px] uppercase tracking-widest text-slate-500">Robot simulator (offline)</span>
+      <h1 class="truncate text-base font-semibold text-cyan-200">Simulator</h1>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <span data-clock class="hidden text-xs text-slate-400 sm:inline">--:--:--</span>
+      <button id="global-estop" type="button" class="rounded-xl bg-red-600 px-5 py-2 text-base font-bold tracking-wide text-white shadow shadow-red-900/40 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-300" aria-keyshortcuts="Escape" title="Emergency stop (Esc)">E-STOP</button>
+    </div>
+  </header>
+
+  <div class="flex">
+    <main class="min-w-0 flex-1 p-3 md:p-4">
+      
+<div class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_21rem]">
+  <section class="min-w-0 space-y-3">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <label class="flex items-center gap-2 text-xs text-slate-400">
+          Room
+          <select id="scenario" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm text-slate-100">
+            <option value="factory">Factory floor</option>
+            <option value="restaurant">Restaurant</option>
+          </select>
+        </label>
+        <div id="sim-status" class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm" role="status">
+          <span id="sim-status-dot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-500"></span>
+          <span id="sim-status-label" class="truncate font-semibold text-slate-100">Idle</span>
+          <span id="sim-status-detail" class="hidden truncate text-xs text-slate-400 sm:inline">Pick a place or press Play.</span>
+        </div>
+        <span id="sim-mode" class="rounded-full border border-slate-700 px-2.5 py-1 text-xs text-slate-300">Auto</span>
+      </div>
+
+      <div class="relative aspect-[43/33] w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+        <canvas id="world" class="absolute inset-0 h-full w-full" aria-label="Top-down view of the robot in the room"></canvas>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Playback">
+        <button id="sim-play" type="button" class="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500">Play</button>
+        <button id="sim-step" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800" title="Advance one 100 ms tick">Step</button>
+        <button id="sim-reset" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800">Reset</button>
+        <label class="flex items-center gap-2 text-xs text-slate-400">
+          Speed
+          <select id="sim-speed" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm text-slate-100">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+            <option value="8">8x</option>
+          </select>
+        </label>
+        <span class="ml-auto font-mono text-xs text-slate-400">sim <span id="sim-time">0.0</span> s</span>
+      </div>
+      <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+        <label class="flex items-center gap-1.5"><input id="show-sensors" type="checkbox" checked> Show what the robot senses</label>
+        <label class="flex items-center gap-1.5"><input id="show-estimate" type="checkbox" checked> Show the robot's own estimate (dashed)</label>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <div class="mb-2 flex flex-wrap items-center gap-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Go to</h3>
+        <span class="text-xs text-slate-500">Tap a place, or click its marker on the map.</span>
+      </div>
+      <div id="dest-chips" class="flex flex-wrap gap-2"></div>
+      <div class="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
+        <div>
+          <div class="mb-1 flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Route</h3>
+            <select id="route-add" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100"></select>
+            <button id="route-add-btn" type="button" class="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800">Add stop</button>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300"><input id="route-loop" type="checkbox"> Loop</label>
+          </div>
+          <div id="route-list" class="flex min-h-[2rem] flex-wrap items-center gap-1.5 text-xs text-slate-300"></div>
+        </div>
+        <div class="flex flex-wrap items-end gap-2">
+          <button id="route-go" type="button" class="rounded-lg bg-cyan-700 px-3 py-2 text-sm font-semibold text-white hover:bg-cyan-600 disabled:opacity-40" disabled>Drive route</button>
+          <button id="route-clear" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800">Clear</button>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
+        <button id="preset-run" type="button" class="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-600">Run preset</button>
+        <span id="preset-note" class="text-xs text-slate-400">Three trips from the start, checked like the software trial.</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="min-w-0 space-y-3 text-sm">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Robot camera</h3>
+      <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
+        <canvas id="camera" class="absolute inset-0 h-full w-full" aria-label="What the robot camera sees"></canvas>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Mission</h3>
+      <dl id="panel-mission" class="grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-1 text-xs">
+        <dt class="text-slate-500">Plan</dt><dd id="m-plan" class="text-slate-200">No mission</dd>
+        <dt class="text-slate-500">Step</dt><dd id="m-step" class="text-slate-200">-</dd>
+        <dt class="text-slate-500">Phase</dt><dd id="m-phase" class="font-mono text-cyan-200">idle</dd>
+        <dt class="text-slate-500">Tray</dt><dd id="m-tray" class="text-slate-200">Tray empty</dd>
+      </dl>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Sensors</h3>
+      <div class="mb-2 text-xs">
+        <div class="mb-1 flex justify-between text-slate-400"><span>Ultrasonic echo</span><span id="s-echo" class="font-mono text-slate-100">-</span></div>
+        <div class="relative h-2 rounded-full bg-slate-800">
+          <div id="s-echo-bar" class="h-2 rounded-full bg-cyan-500"></div>
+        </div>
+        <div class="mt-1 text-[10px] text-slate-500">Stops the robot under <span id="s-stop">30</span> cm</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-L" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Left</span> <span id="zv-L" class="font-mono text-slate-200">0</span></div>
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-C" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Centre</span> <span id="zv-C" class="font-mono text-slate-200">0</span></div>
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-R" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Right</span> <span id="zv-R" class="font-mono text-slate-200">0</span></div>
+      </div>
+      <p class="mt-2 text-[11px] text-slate-500">Zone bars show how blocked each third of the view is. Rule in use: <span id="s-reason" class="font-mono text-slate-300">-</span></p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Robot</h3>
+      <dl class="grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-1 text-xs">
+        <dt class="text-slate-500">Speed</dt><dd id="r-speed" class="font-mono text-slate-200">0 cm/s</dd>
+        <dt class="text-slate-500">True position</dt><dd id="r-truth" class="font-mono text-slate-200">-</dd>
+        <dt class="text-slate-500">Robot thinks</dt><dd id="r-est" class="font-mono text-amber-200">-</dd>
+        <dt class="text-slate-500">Drift</dt><dd id="r-drift" class="font-mono text-slate-200">0 cm</dd>
+      </dl>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Drive</h3>
+      <div class="mb-2 flex gap-2">
+        <button id="sim-auto" type="button" class="flex-1 rounded-lg border border-cyan-500/60 bg-cyan-500/15 px-3 py-2 text-sm text-cyan-100" aria-pressed="true">Auto</button>
+        <button id="sim-manual" type="button" class="flex-1 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200" aria-pressed="false">Manual</button>
+      </div>
+      <div id="pad" class="mx-auto grid w-40 grid-cols-3 gap-1 opacity-50" aria-label="Manual drive pad">
+        <span></span><button type="button" data-key="w" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9650;</button><span></span>
+        <button type="button" data-key="a" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9664;</button>
+        <button type="button" data-key="s" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9660;</button>
+        <button type="button" data-key="d" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9654;</button>
+      </div>
+      <p class="mt-2 text-center text-[11px] text-slate-500">W A S D or arrow keys in Manual. Space or Esc is E-STOP.</p>
+      <div id="estop-card" class="mt-3 hidden rounded-lg border border-red-500/50 bg-red-950/40 p-2 text-xs text-red-100">
+        <div class="mb-2 font-semibold">E-STOP is latched. The robot will not move.</div>
+        <button id="sim-rearm" type="button" class="w-full rounded-lg border border-amber-500/50 px-3 py-2 text-sm text-amber-100">Hold 1 second to re-arm</button>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Outcome</h3>
+      <div class="mb-2 flex items-center gap-2">
+        <span id="o-label" class="text-xs text-slate-300">-</span>
+        <span id="o-verdict" class="rounded-full border border-slate-600 px-2 py-0.5 text-xs font-semibold text-slate-300">no run yet</span>
+      </div>
+      <div id="o-detail" class="mb-2 text-xs text-slate-400">Press Play or pick a place.</div>
+      <ul id="o-trips" class="space-y-1 text-xs"></ul>
+    </div>
+
+    <details class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wide text-slate-400">Fault injection</summary>
+      <div class="mt-3 flex flex-col gap-2">
+        <button id="fault-sensor" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-800">Break the distance sensor for 1 s</button>
+        <label class="text-xs text-slate-400">Link delay (ms)
+          <input id="fault-latency" type="number" value="0" min="0" max="2000" class="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100">
+        </label>
+        <label class="text-xs text-slate-400">Camera data age (ms)
+          <input id="fault-scene" type="number" value="0" min="0" max="5000" class="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100">
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="fault-wifi" type="checkbox"> Wi-Fi down</label>
+        <button id="fault-clear" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-800">Clear faults</button>
+      </div>
+    </details>
+
+    <p class="px-1 text-[11px] text-slate-500">This page runs the same decide() as the server, in the browser. Nothing here is a second driving policy.</p>
+  </aside>
+</div>
+
+    </main>
+  </div>
+
+  <div id="toasts" class="pointer-events-none fixed bottom-4 left-4 z-50 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2"></div>
+  <div id="alpine-root" x-data="shell" class="hidden"></div>
+  <div id="live-region" class="sr-only" aria-live="assertive"></div>
+  
+<script>
+/* Pure view-model helpers for the simulator. No DOM, no canvas, no driving logic. */
+(function (root) {
+  "use strict";
+
+  const TERMINAL = ["done", "failed", "halted", "cancelled"];
+
+  function clamp(value, lo, hi) {
+    return Math.min(hi, Math.max(lo, value));
+  }
+
+  function markerName(scenario, id) {
+    if (id === null || id === undefined) return "";
+    const marker = ((scenario && scenario.markers) || []).find((item) => Number(item.id) === Number(id));
+    return marker ? marker.name || "Marker " + marker.id : "Marker " + id;
+  }
+
+  function steps(mission) {
+    return (mission && mission.steps) || [];
+  }
+
+  function currentStep(mission) {
+    const list = steps(mission);
+    const index = Number((mission && mission.index) || 0);
+    return index >= 0 && index < list.length ? list[index] : null;
+  }
+
+  /*
+   * Tray contents come only from where the mission is. Nothing here changes behaviour.
+   *   delivery:  loaded at the pass, unloading during the table dwell, empty on the way home.
+   *   transport: empty to the pickup, loading while awaiting confirm, loaded to the drop,
+   *              unloading during the drop dwell, empty on the way home.
+   */
+  function trayState(mission) {
+    const empty = { state: "empty", level: 0, cargo: false, text: "Tray empty" };
+    if (!mission || !mission.type || mission.phase === "idle") return empty;
+    const phase = mission.phase;
+    if (TERMINAL.indexOf(phase) >= 0) {
+      if (phase === "done") return empty;
+      return stateFromIndex(mission, true);
+    }
+    return stateFromIndex(mission, false);
+  }
+
+  function stateFromIndex(mission, frozen) {
+    const index = Number(mission.index || 0);
+    const loaded = { state: "loaded", level: 1, cargo: true, text: "Carrying cargo" };
+    const empty = { state: "empty", level: 0, cargo: false, text: "Tray empty" };
+    const step = currentStep(mission);
+    const dwellTotal = step && step.dwell_ms ? Number(step.dwell_ms) : 1000;
+    const dwellLevel = clamp(Number(mission.dwell_left_ms || 0) / Math.max(dwellTotal, 1), 0, 1);
+    if (mission.type === "delivery") {
+      if (index === 0) return loaded;
+      if (index === 1) {
+        if (frozen) return loaded;
+        return { state: "unloading", level: dwellLevel, cargo: true, text: "Serving the table" };
+      }
+      return empty;
+    }
+    if (mission.type === "transport") {
+      if (index === 0) return empty;
+      if (index === 1) return { state: "loading", level: 0.5, cargo: true, text: "Loading at pickup" };
+      if (index === 2) return loaded;
+      if (index === 3) {
+        if (frozen) return loaded;
+        return { state: "unloading", level: dwellLevel, cargo: true, text: "Unloading at drop" };
+      }
+      return empty;
+    }
+    return empty;
+  }
+
+  function stepTitle(mission, scenario) {
+    const step = currentStep(mission);
+    if (!step) return "";
+    const name = markerName(scenario, step.marker_id);
+    if (step.kind === "go") return "Go to " + name;
+    if (step.kind === "wait_confirm") return "Confirm load at " + name;
+    if (step.kind === "wait_dwell") return "Hold at " + name;
+    return name;
+  }
+
+  /* One line a person can read: what the robot is doing right now. */
+  function statusLine(mission, scenario, opts) {
+    opts = opts || {};
+    if (opts.estop) return { label: "E-STOP latched", tone: "danger", detail: "Motors are stopped. Re-arm to continue." };
+    if (opts.manual) return { label: "Manual drive", tone: "warn", detail: "WASD or the pad drives. Auto is paused." };
+    if (!mission || !mission.type || mission.phase === "idle") {
+      return { label: "Idle", tone: "muted", detail: "Pick a place or press Play." };
+    }
+    const target = markerName(scenario, mission.target_marker);
+    const phase = mission.phase;
+    const seconds = (Number(mission.dwell_left_ms || 0) / 1000).toFixed(1);
+    const map = {
+      assigned: { label: "Starting", tone: "info", detail: "Looking for " + target },
+      moving: { label: "Driving to " + target, tone: "ok", detail: "Following the marker" },
+      searching: { label: "Searching for " + target, tone: "warn", detail: "Turning to find the marker" },
+      returning: { label: "Returning to " + target, tone: "ok", detail: "Heading back" },
+      awaiting_confirm: { label: "Waiting for confirm at " + target, tone: "info", detail: "Load the tray" },
+      dwelling: { label: "At " + target, tone: "info", detail: "Holding " + seconds + " s" },
+      paused: { label: "Paused", tone: "warn", detail: "Mission paused" },
+      done: { label: "Arrived and finished", tone: "ok", detail: "Mission complete" },
+      failed: { label: "Gave up", tone: "danger", detail: mission.result === "search_timeout" ? "Could not find " + target : "Mission failed" },
+      halted: { label: "Halted by E-STOP", tone: "danger", detail: "Mission stopped" },
+      cancelled: { label: "Cancelled", tone: "muted", detail: "Mission cancelled" },
+    };
+    return map[phase] || { label: phase, tone: "muted", detail: "" };
+  }
+
+  /* Green when clear, amber when partly blocked, red when the zone is blocked. */
+  function zoneColor(score) {
+    const s = clamp(Number(score) || 0, 0, 1);
+    let r;
+    let g;
+    let b;
+    if (s < 0.5) {
+      const f = s / 0.5;
+      r = Math.round(34 + (245 - 34) * f);
+      g = Math.round(197 + (158 - 197) * f);
+      b = Math.round(94 + (11 - 94) * f);
+    } else {
+      const f = (s - 0.5) / 0.5;
+      r = Math.round(245 + (239 - 245) * f);
+      g = Math.round(158 + (68 - 158) * f);
+      b = Math.round(11 + (68 - 11) * f);
+    }
+    const a = 0.1 + 0.32 * s;
+    return { r, g, b, a, css: "rgba(" + r + "," + g + "," + b + "," + a.toFixed(3) + ")", solid: "rgb(" + r + "," + g + "," + b + ")" };
+  }
+
+  /*
+   * The camera sees three equal slices of the field of view. Angles are world radians,
+   * counter-clockwise positive, so the left slice is the one with the larger angle.
+   */
+  function coneSectors(pose, scene, cfg) {
+    const fov = (Number(cfg.FOV_DEG) * Math.PI) / 180;
+    const third = fov / 3;
+    const zones = (scene && scene.zones) || { L: 0, C: 0, R: 0 };
+    const base = Number(pose.theta);
+    return [
+      { name: "L", a0: base + third / 2, a1: base + fov / 2, score: Number(zones.L || 0) },
+      { name: "C", a0: base - third / 2, a1: base + third / 2, score: Number(zones.C || 0) },
+      { name: "R", a0: base - fov / 2, a1: base - third / 2, score: Number(zones.R || 0) },
+    ].map((sector) => Object.assign(sector, { color: zoneColor(sector.score) }));
+  }
+
+  function wrap(theta) {
+    let t = theta % (Math.PI * 2);
+    if (t > Math.PI) t -= Math.PI * 2;
+    else if (t <= -Math.PI) t += Math.PI * 2;
+    return t;
+  }
+
+  /* Smooth the 10 Hz plant ticks into a 60 Hz picture. f is 0 to 1 between two poses. */
+  function lerpPose(a, b, f) {
+    if (!a) return b;
+    if (!b) return a;
+    const k = clamp(f, 0, 1);
+    return {
+      x: a.x + (b.x - a.x) * k,
+      y: a.y + (b.y - a.y) * k,
+      theta: wrap(a.theta + wrap(b.theta - a.theta) * k),
+    };
+  }
+
+  function wheelSpin(vActCmPerS, spinActRadPerS, wheelBaseCm) {
+    const half = Number(wheelBaseCm) / 2;
+    return { left: vActCmPerS - spinActRadPerS * half, right: vActCmPerS + spinActRadPerS * half };
+  }
+
+  /* Which markers the robot can pick as a destination, and what each one means. */
+  function destinations(scenario, homeId) {
+    const home = homeId === undefined ? 0 : homeId;
+    return ((scenario && scenario.markers) || []).map((marker) => ({
+      id: Number(marker.id),
+      name: marker.name || "Marker " + marker.id,
+      role: marker.role || "",
+      home: Number(marker.id) === Number(home),
+      x: marker.x,
+      y: marker.y,
+    }));
+  }
+
+  function presetFor(scenario) {
+    const theme = (scenario && scenario.theme) || (scenario && scenario.name);
+    if (theme === "restaurant") {
+      return { label: "Restaurant delivery x3", type: "delivery", markers: [4], repeat: 3 };
+    }
+    return { label: "Factory transport x3", type: "transport", markers: [1, 2], repeat: 3 };
+  }
+
+  /* Pass or fail wording that matches the S1 and S2 software trials. */
+  function outcome(snapshot, scenario) {
+    const trips = snapshot.trips || [];
+    const done = trips.filter((trip) => trip.phase === "done").length;
+    const planned = snapshot.planned || trips.length;
+    const theme = (scenario && scenario.theme) || "";
+    const hitsTables = theme === "restaurant";
+    const clean = snapshot.collisions === 0 && (!hitsTables || snapshot.table_hits === 0) && snapshot.estops === 0;
+    const finished = planned > 0 && trips.length >= planned;
+    let verdict = "running";
+    if (!planned) verdict = "none";
+    else if (finished) verdict = done === planned && clean ? "pass" : "fail";
+    else if (!clean) verdict = "fail";
+    return {
+      done,
+      planned,
+      verdict,
+      label: hitsTables ? "S2 restaurant" : "S1 factory",
+      detail: done + "/" + planned + " trips, " + snapshot.collisions + " collisions" + (hitsTables ? ", " + snapshot.table_hits + " table hits" : ""),
+    };
+  }
+
+  const api = {
+    markerName,
+    currentStep,
+    trayState,
+    stepTitle,
+    statusLine,
+    zoneColor,
+    coneSectors,
+    lerpPose,
+    wheelSpin,
+    destinations,
+    presetFor,
+    outcome,
+  };
+  root.RobotSimView = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+/* Canvas drawing for the simulator. Reads state and draws; never changes it. */
+(function (root) {
+  "use strict";
+  const View = () => root.RobotSimView;
+  const World = () => root.RobotWorld;
+
+  const TAU = Math.PI * 2;
+
+  function hexRgb(color) {
+    let c = String(color).replace("#", "");
+    if (c.length === 3) c = c.split("").map((x) => x + x).join("");
+    return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+  }
+
+  function mix(a, b, t) {
+    const x = hexRgb(a);
+    const y = hexRgb(b);
+    return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")";
+  }
+
+  function rgba(color, alpha) {
+    const x = hexRgb(color);
+    return "rgba(" + x[0] + "," + x[1] + "," + x[2] + "," + alpha + ")";
+  }
+
+  function arucoBits(id) {
+    let s = (Number(id) * 2654435761 + 12345) >>> 0;
+    const bits = [];
+    for (let i = 0; i < 16; i += 1) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      bits.push((s >>> 16) & 1);
+    }
+    return bits;
+  }
+
+  const TONE = { ok: "#22c55e", info: "#38bdf8", warn: "#f59e0b", danger: "#ef4444", muted: "#94a3b8" };
+  const ROLE = { home: "#22c55e", pickup: "#38bdf8", drop: "#f59e0b", table: "#2dd4bf" };
+
+  function create(canvas) {
+    const ctx = canvas.getContext("2d");
+    const L = { scale: 1, ox: 0, oy: 0, w: 0, h: 0, dpr: 1, sw: 800, sh: 600 };
+    const wheel = { l: 0, r: 0 };
+    let last = null;
+
+    function sx(x) {
+      return L.ox + x * L.scale;
+    }
+    function sy(y) {
+      return L.oy + (L.sh - y) * L.scale;
+    }
+    function rectPx(r) {
+      return { x: sx(r.x), y: sy(r.y + r.h), w: r.w * L.scale, h: r.h * L.scale };
+    }
+
+    function layout(scenario) {
+      const dpr = root.devicePixelRatio || 1;
+      const cw = canvas.clientWidth;
+      const ch = canvas.clientHeight;
+      if (!cw || !ch) return false;
+      const pw = Math.round(cw * dpr);
+      const ph = Math.round(ch * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+      L.dpr = dpr;
+      L.w = cw;
+      L.h = ch;
+      L.sw = scenario ? scenario.width : 800;
+      L.sh = scenario ? scenario.height : 600;
+      L.scale = Math.min(cw / (L.sw + 60), ch / (L.sh + 60));
+      L.ox = (cw - L.sw * L.scale) / 2;
+      L.oy = (ch - L.sh * L.scale) / 2;
+      return true;
+    }
+
+    function path(r, rad) {
+      const k = Math.min(rad, r.w / 2, r.h / 2);
+      ctx.beginPath();
+      ctx.moveTo(r.x + k, r.y);
+      ctx.arcTo(r.x + r.w, r.y, r.x + r.w, r.y + r.h, k);
+      ctx.arcTo(r.x + r.w, r.y + r.h, r.x, r.y + r.h, k);
+      ctx.arcTo(r.x, r.y + r.h, r.x, r.y, k);
+      ctx.arcTo(r.x, r.y, r.x + r.w, r.y, k);
+      ctx.closePath();
+    }
+
+    function box(r, fill, stroke, rad, lw) {
+      path(r, rad);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.lineWidth = lw || 1;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+    }
+
+    function shadow(r, rad) {
+      const o = 3 * L.scale;
+      path({ x: r.x + o, y: r.y + o, w: r.w, h: r.h }, rad);
+      ctx.fillStyle = "rgba(2,6,23,0.35)";
+      ctx.fill();
+    }
+
+    function text(str, x, y, size, color, align, weight) {
+      ctx.font = (weight || 600) + " " + size + "px system-ui, sans-serif";
+      ctx.fillStyle = color;
+      ctx.textAlign = align || "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(str, x, y);
+    }
+
+    function pill(str, x, y, color, size) {
+      ctx.font = "600 " + size + "px system-ui, sans-serif";
+      const w = ctx.measureText(str).width + size * 1.1;
+      const h = size * 1.7;
+      const r = { x: x - w / 2, y: y - h / 2, w, h };
+      box(r, "rgba(2,6,23,0.82)", color, h / 2, 1);
+      text(str, x, y + 0.5, size, "#e2e8f0", "center", 600);
+    }
+
+    /* ----- floor ----- */
+    function floorZone(zone) {
+      const r = rectPx(zone);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(r.x, r.y, r.w, r.h);
+      ctx.clip();
+      const tint = zone.tint || "#64748b";
+      if (zone.floor === "wood") {
+        const row = 18;
+        let i = 0;
+        for (let y = zone.y; y < zone.y + zone.h; y += row) {
+          const p = rectPx({ x: zone.x, y, w: zone.w, h: row });
+          ctx.fillStyle = mix(tint, "#f3d9b1", i % 2 ? 0.38 : 0.3);
+          ctx.fillRect(p.x, p.y, p.w, p.h);
+          ctx.strokeStyle = rgba("#2b1608", 0.35);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y + p.h);
+          ctx.lineTo(p.x + p.w, p.y + p.h);
+          ctx.stroke();
+          for (let x = zone.x + ((i * 47) % 130); x < zone.x + zone.w; x += 130) {
+            const jx = sx(x);
+            ctx.beginPath();
+            ctx.moveTo(jx, p.y);
+            ctx.lineTo(jx, p.y + p.h);
+            ctx.stroke();
+          }
+          i += 1;
+        }
+      } else if (zone.floor === "tile") {
+        const size = 30;
+        for (let ty = 0; ty * size < zone.h; ty += 1) {
+          for (let tx = 0; tx * size < zone.w; tx += 1) {
+            const p = rectPx({ x: zone.x + tx * size, y: zone.y + ty * size, w: size, h: size });
+            ctx.fillStyle = (tx + ty) % 2 ? mix(tint, "#ffffff", 0.45) : mix(tint, "#94a3b8", 0.2);
+            ctx.fillRect(p.x, p.y, p.w + 0.5, p.h + 0.5);
+          }
+        }
+      } else if (zone.floor === "concrete") {
+        ctx.fillStyle = mix(tint, "#0f172a", 0.55);
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.strokeStyle = "rgba(148,163,184,0.18)";
+        ctx.lineWidth = 1;
+        for (let x = zone.x; x <= zone.x + zone.w; x += 200) {
+          ctx.beginPath();
+          ctx.moveTo(sx(x), r.y);
+          ctx.lineTo(sx(x), r.y + r.h);
+          ctx.stroke();
+        }
+        for (let y = zone.y; y <= zone.y + zone.h; y += 200) {
+          ctx.beginPath();
+          ctx.moveTo(r.x, sy(y));
+          ctx.lineTo(r.x + r.w, sy(y));
+          ctx.stroke();
+        }
+      } else if (zone.floor === "epoxy") {
+        ctx.fillStyle = rgba(tint, 0.2);
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.strokeStyle = rgba(tint, 0.8);
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+        ctx.setLineDash([]);
+      } else if (zone.floor === "mat") {
+        ctx.fillStyle = mix(tint, "#000000", 0.25);
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.strokeStyle = "rgba(226,232,240,0.12)";
+        ctx.lineWidth = 1;
+        const step = 8 * L.scale;
+        for (let d = -r.h; d < r.w; d += step) {
+          ctx.beginPath();
+          ctx.moveTo(r.x + d, r.y + r.h);
+          ctx.lineTo(r.x + d + r.h, r.y);
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = tint;
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+      }
+      ctx.restore();
+    }
+
+    function zoneLabel(zone) {
+      if (!zone.label_at) return;
+      text(String(zone.name).toUpperCase(), sx(zone.label_at.x), sy(zone.label_at.y), Math.max(8, 10 * L.scale), "rgba(248,250,252,0.62)", "center", 700);
+    }
+
+    /* ----- solid things ----- */
+    function wallRect(rect) {
+      const r = rectPx(rect);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(r.x, r.y, r.w, r.h);
+    }
+
+    function rack(rect) {
+      const r = rectPx(rect);
+      shadow(r, 2);
+      box(r, "#334155", "#0f172a", 2, 1.5);
+      const inner = { x: r.x + 3 * L.scale, y: r.y + 3 * L.scale, w: r.w - 6 * L.scale, h: r.h - 6 * L.scale };
+      box(inner, "#1e293b", null, 1);
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1;
+      const bays = Math.max(2, Math.round(rect.w / 40));
+      for (let i = 1; i < bays; i += 1) {
+        const x = inner.x + (inner.w * i) / bays;
+        ctx.beginPath();
+        ctx.moveTo(x, inner.y);
+        ctx.lineTo(x, inner.y + inner.h);
+        ctx.stroke();
+      }
+      const post = 5 * L.scale;
+      ctx.fillStyle = "#f97316";
+      for (let i = 0; i <= bays; i += 1) {
+        const x = r.x + ((r.w - post) * i) / bays;
+        ctx.fillRect(x, r.y, post, 3 * L.scale);
+        ctx.fillRect(x, r.y + r.h - 3 * L.scale, post, 3 * L.scale);
+      }
+    }
+
+    function table(rect) {
+      const r = rectPx(rect);
+      shadow(r, 8 * L.scale);
+      box(r, "#f1f5f9", "#94a3b8", 8 * L.scale, 1.5);
+      const inner = { x: r.x + 4 * L.scale, y: r.y + 4 * L.scale, w: r.w - 8 * L.scale, h: r.h - 8 * L.scale };
+      box(inner, "#e2e8f0", "rgba(148,163,184,0.5)", 6 * L.scale, 1);
+    }
+
+    function door(rect) {
+      const r = rectPx(rect);
+      shadow(r, 2);
+      box(r, "#7dd3fc", "#0c4a6e", 2, 2);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fillRect(r.x + r.w * 0.2, r.y + 3, r.w * 0.2, r.h - 6);
+      ctx.fillStyle = "#0c4a6e";
+      ctx.fillRect(r.x + r.w * 0.8, r.y + r.h * 0.45, 2.5, r.h * 0.1);
+      text("DOOR", r.x + r.w / 2, r.y - 8, Math.max(8, 9 * L.scale), "rgba(226,232,240,0.7)", "center", 700);
+    }
+
+    /* ----- decor ----- */
+    const FLOOR_DECOR = { rug: 1, lane: 1, pad: 1, hazard: 1 };
+    const TOP_DECOR = { setting: 1, shelfbox: 1, crate: 1 };
+
+    function decorItem(d) {
+      const r = rectPx(d);
+      const s = L.scale;
+      switch (d.kind) {
+        case "rug": {
+          box(r, mix(d.color || "#7f1d1d", "#000000", 0.1), null, 10 * s);
+          box({ x: r.x + 6 * s, y: r.y + 6 * s, w: r.w - 12 * s, h: r.h - 12 * s }, "rgba(0,0,0,0)", "rgba(254,243,199,0.55)", 6 * s, 1.5);
+          box({ x: r.x + 12 * s, y: r.y + 12 * s, w: r.w - 24 * s, h: r.h - 24 * s }, "rgba(0,0,0,0)", "rgba(254,243,199,0.25)", 4 * s, 1);
+          break;
+        }
+        case "lane": {
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = Math.max(2, 3 * s);
+          ctx.setLineDash([10 * s, 8 * s]);
+          ctx.beginPath();
+          ctx.moveTo(r.x, r.y + r.h / 2);
+          ctx.lineTo(r.x + r.w, r.y + r.h / 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          break;
+        }
+        case "pad": {
+          box(r, "rgba(250,204,21,0.07)", "#facc15", 3 * s, 1.5);
+          if (d.label) text(d.label.toUpperCase(), r.x + r.w / 2, r.y + r.h + 9 * s, Math.max(7, 8 * s), "rgba(250,204,21,0.8)", "center", 700);
+          break;
+        }
+        case "hazard": {
+          ctx.save();
+          path(r, 2);
+          ctx.clip();
+          ctx.fillStyle = "rgba(15,23,42,0.5)";
+          ctx.fillRect(r.x, r.y, r.w, r.h);
+          ctx.strokeStyle = "rgba(250,204,21,0.55)";
+          ctx.lineWidth = 6 * s;
+          for (let k = -r.h; k < r.w + r.h; k += 22 * s) {
+            ctx.beginPath();
+            ctx.moveTo(r.x + k, r.y + r.h);
+            ctx.lineTo(r.x + k + r.h, r.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+          box(r, "rgba(0,0,0,0)", "rgba(250,204,21,0.8)", 2, 1.5);
+          if (d.label) text(d.label.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2, Math.max(7, 9 * s), "#fef3c7", "center", 800);
+          break;
+        }
+        case "fridge": {
+          shadow(r, 3);
+          box(r, "#e2e8f0", "#64748b", 3, 1.5);
+          ctx.fillStyle = "#64748b";
+          ctx.fillRect(r.x + r.w * 0.5 - 1, r.y + r.h * 0.2, 2, r.h * 0.6);
+          text(d.label, r.x + r.w / 2, r.y + r.h - 6, Math.max(7, 7 * s), "#334155", "center", 700);
+          break;
+        }
+        case "stove": {
+          shadow(r, 3);
+          box(r, "#1e293b", "#0f172a", 3, 1.5);
+          [[0.28, 0.32], [0.72, 0.32], [0.28, 0.72], [0.72, 0.72]].forEach((p) => {
+            ctx.beginPath();
+            ctx.arc(r.x + r.w * p[0], r.y + r.h * p[1], Math.min(r.w, r.h) * 0.17, 0, TAU);
+            ctx.strokeStyle = "#f97316";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          });
+          break;
+        }
+        case "sink": {
+          shadow(r, 3);
+          box(r, "#cbd5e1", "#64748b", 3, 1.5);
+          box({ x: r.x + r.w * 0.15, y: r.y + r.h * 0.2, w: r.w * 0.7, h: r.h * 0.6 }, "#94a3b8", "#475569", 4, 1);
+          ctx.fillStyle = "#475569";
+          ctx.fillRect(r.x + r.w * 0.47, r.y + 1, 2.5, r.h * 0.22);
+          break;
+        }
+        case "counter": {
+          shadow(r, 3);
+          box(r, "#94a3b8", "#475569", 3, 1.5);
+          box({ x: r.x + 2, y: r.y + 2, w: r.w - 4, h: r.h - 4 }, "#cbd5e1", null, 2);
+          if (d.label) text(d.label.toUpperCase(), r.x + r.w / 2, r.y + r.h / 2, Math.max(7, 7 * s), "#334155", "center", 700);
+          break;
+        }
+        case "chair": {
+          shadow(r, 5 * s);
+          box(r, "#b45309", "#78350f", 5 * s, 1.5);
+          box({ x: r.x + r.w * 0.18, y: r.y + r.h * 0.18, w: r.w * 0.64, h: r.h * 0.64 }, "#d97706", null, 4 * s);
+          break;
+        }
+        case "plant": {
+          const cx = r.x + r.w / 2;
+          const cy = r.y + r.h / 2;
+          ctx.fillStyle = "rgba(2,6,23,0.3)";
+          ctx.beginPath();
+          ctx.arc(cx + 2, cy + 2, r.w / 2, 0, TAU);
+          ctx.fill();
+          for (let k = 0; k < 7; k += 1) {
+            const a = (k / 7) * TAU;
+            ctx.fillStyle = k % 2 ? "#15803d" : "#16a34a";
+            ctx.beginPath();
+            ctx.ellipse(cx + Math.cos(a) * r.w * 0.22, cy + Math.sin(a) * r.w * 0.22, r.w * 0.26, r.w * 0.14, a, 0, TAU);
+            ctx.fill();
+          }
+          ctx.fillStyle = "#b45309";
+          ctx.beginPath();
+          ctx.arc(cx, cy, r.w * 0.12, 0, TAU);
+          ctx.fill();
+          break;
+        }
+        case "window": {
+          box(r, "#7dd3fc", "#e2e8f0", 1, 1.5);
+          break;
+        }
+        case "rolldoor": {
+          box(r, "#a8a29e", "#44403c", 2, 1.5);
+          ctx.strokeStyle = "rgba(68,64,60,0.7)";
+          ctx.lineWidth = 1;
+          for (let y = r.y + 6; y < r.y + r.h; y += 8) {
+            ctx.beginPath();
+            ctx.moveTo(r.x, y);
+            ctx.lineTo(r.x + r.w, y);
+            ctx.stroke();
+          }
+          if (d.label) text(d.label.toUpperCase(), r.x - 4, r.y + r.h / 2, Math.max(7, 8 * s), "rgba(226,232,240,0.7)", "right", 700);
+          break;
+        }
+        case "pallet": {
+          shadow(r, 2);
+          box(r, "#a16207", "#713f12", 2, 1.5);
+          ctx.strokeStyle = "rgba(113,63,18,0.7)";
+          for (let k = 1; k < 5; k += 1) {
+            ctx.beginPath();
+            ctx.moveTo(r.x + (r.w * k) / 5, r.y);
+            ctx.lineTo(r.x + (r.w * k) / 5, r.y + r.h);
+            ctx.stroke();
+          }
+          box({ x: r.x + r.w * 0.12, y: r.y + r.h * 0.14, w: r.w * 0.76, h: r.h * 0.72 }, "#d97706", "#92400e", 2, 1);
+          ctx.strokeStyle = "#92400e";
+          ctx.beginPath();
+          ctx.moveTo(r.x + r.w * 0.12, r.y + r.h * 0.5);
+          ctx.lineTo(r.x + r.w * 0.88, r.y + r.h * 0.5);
+          ctx.stroke();
+          break;
+        }
+        case "conveyor": {
+          shadow(r, 2);
+          box(r, "#1f2937", "#0f172a", 2, 1.5);
+          ctx.strokeStyle = "#374151";
+          ctx.lineWidth = 1;
+          for (let x = r.x + 6; x < r.x + r.w; x += 8) {
+            ctx.beginPath();
+            ctx.moveTo(x, r.y + 2);
+            ctx.lineTo(x, r.y + r.h - 2);
+            ctx.stroke();
+          }
+          if (d.label) text(d.label.toUpperCase(), r.x + r.w / 2, r.y + r.h + 8 * s, Math.max(7, 7 * s), "rgba(226,232,240,0.6)", "center", 700);
+          break;
+        }
+        case "sign": {
+          box(r, "rgba(2,6,23,0.55)", "rgba(148,163,184,0.5)", 3, 1);
+          text(d.label || "", r.x + r.w / 2, r.y + r.h / 2, Math.max(7, 9 * s), "rgba(226,232,240,0.85)", "center", 800);
+          break;
+        }
+        case "setting": {
+          const cx = r.x + r.w / 2;
+          const cy = r.y + r.h / 2;
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8 * s, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5 * s, 0, TAU);
+          ctx.stroke();
+          ctx.fillStyle = "#64748b";
+          ctx.fillRect(cx - 14 * s, cy - 5 * s, 2 * s, 10 * s);
+          ctx.fillRect(cx + 12 * s, cy - 5 * s, 2 * s, 10 * s);
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(cx, cy - 15 * s, 2.5 * s, 0, TAU);
+          ctx.fill();
+          break;
+        }
+        case "shelfbox": {
+          box(r, "#b45309", "#78350f", 1, 1);
+          ctx.fillStyle = "rgba(254,243,199,0.6)";
+          ctx.fillRect(r.x + r.w * 0.4, r.y, r.w * 0.2, r.h);
+          break;
+        }
+        case "crate": {
+          box(r, "#b45309", "#78350f", 1, 1);
+          ctx.strokeStyle = "#78350f";
+          ctx.beginPath();
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x + r.w, r.y + r.h);
+          ctx.moveTo(r.x + r.w, r.y);
+          ctx.lineTo(r.x, r.y + r.h);
+          ctx.stroke();
+          break;
+        }
+        default:
+          break;
+      }
+    }
+
+    /* ----- markers ----- */
+    function aruco(cx, cy, size, id) {
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
+      const inner = size * 0.84;
+      const x0 = cx - inner / 2;
+      const y0 = cy - inner / 2;
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(x0, y0, inner, inner);
+      const cell = inner / 6;
+      const bits = arucoBits(id);
+      ctx.fillStyle = "#f8fafc";
+      for (let i = 0; i < 16; i += 1) {
+        if (!bits[i]) continue;
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        ctx.fillRect(x0 + cell * (col + 1), y0 + cell * (row + 1), cell, cell);
+      }
+    }
+
+    function marker(m, opts, cfg) {
+      const px = sx(m.x);
+      const py = sy(m.y);
+      const color = ROLE[m.role] || "#2dd4bf";
+      const arrive = Number((cfg && cfg.ARRIVE_CM) || 40) * L.scale;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px, py, arrive, 0, TAU);
+      ctx.fillStyle = rgba(color, 0.07);
+      ctx.fill();
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba(color, 0.5);
+      ctx.stroke();
+      ctx.restore();
+      const size = Math.max(14, 20 * L.scale);
+      ctx.fillStyle = "rgba(2,6,23,0.4)";
+      ctx.fillRect(px - size / 2 + 2, py - size / 2 + 2, size, size);
+      aruco(px, py, size, m.id);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(px - size / 2 - 1, py - size / 2 - 1, size + 2, size + 2);
+      pill(m.name + "  #" + m.id, px, py + size / 2 + 12, color, Math.max(9, 10 * L.scale));
+      if (opts.hover) {
+        ctx.beginPath();
+        ctx.arc(px, py, arrive + 6, 0, TAU);
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    /* ----- people ----- */
+    function person(actor, t, scenario) {
+      const pos = World().actorPosition(actor, t);
+      const ahead = World().actorPosition(actor, t + 0.25);
+      let ang = Math.atan2(ahead.y - pos.y, ahead.x - pos.x);
+      if (Math.hypot(ahead.x - pos.x, ahead.y - pos.y) < 1e-6) ang = 0;
+      const px = sx(pos.x);
+      const py = sy(pos.y);
+      const worker = (scenario && scenario.theme) === "factory";
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px, py, actor.radius * L.scale, 0, TAU);
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = "rgba(244,114,182,0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.translate(px, py);
+      ctx.rotate(-ang);
+      ctx.scale(L.scale, L.scale);
+      const swing = Math.sin(t * 6) * 3;
+      ctx.fillStyle = "rgba(2,6,23,0.35)";
+      ctx.beginPath();
+      ctx.ellipse(1.5, 1.5, 7, 12, 0, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = worker ? "#f97316" : "#f1f5f9";
+      ctx.beginPath();
+      ctx.ellipse(swing, 11, 3.2, 4.5, 0, 0, TAU);
+      ctx.ellipse(-swing, -11, 3.2, 4.5, 0, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = worker ? "#ea580c" : "#1e293b";
+      ctx.strokeStyle = worker ? "#7c2d12" : "#020617";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 6.5, 12, 0, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      if (worker) {
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-1.5, -9);
+        ctx.lineTo(-1.5, 9);
+        ctx.moveTo(2.5, -9);
+        ctx.lineTo(2.5, 9);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(-1, -4.5, 6, 9);
+      }
+      ctx.fillStyle = worker ? "#facc15" : "#78350f";
+      ctx.beginPath();
+      ctx.arc(0.5, 0, worker ? 5.6 : 5, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = "#f2c9a0";
+      ctx.beginPath();
+      ctx.arc(2.8, 0, worker ? 2.2 : 3, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+      text(actor.name, px, py + (actor.radius + 8) * L.scale, Math.max(7, 8 * L.scale), "rgba(244,114,182,0.85)", "center", 600);
+    }
+
+    /* ----- robot ----- */
+    function robot(pose, o) {
+      const k = L.scale * 1.45;
+      ctx.save();
+      ctx.translate(sx(pose.x), sy(pose.y));
+      ctx.rotate(-pose.theta);
+      ctx.scale(k, k);
+      ctx.fillStyle = "rgba(2,6,23,0.4)";
+      ctx.beginPath();
+      ctx.arc(1.5, 1.5, 15, 0, TAU);
+      ctx.fill();
+      // wheels with moving tread
+      [[10.5, wheel.l], [-10.5, wheel.r]].forEach((w) => {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-7, w[0] - 2.2, 14, 4.4);
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 0.9;
+        const off = ((w[1] % 4) + 4) % 4;
+        for (let x = -7 + off; x < 7; x += 4) {
+          ctx.beginPath();
+          ctx.moveTo(x, w[0] - 2.2);
+          ctx.lineTo(x, w[0] + 2.2);
+          ctx.stroke();
+        }
+      });
+      // rear caster
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath();
+      ctx.arc(-13, 0, 2.6, 0, TAU);
+      ctx.fill();
+      // chassis
+      box({ x: -13, y: -8.5, w: 26, h: 17 }, "#e2e8f0", "#475569", 4, 1);
+      // status LED bar on the front edge
+      ctx.fillStyle = o.led;
+      ctx.shadowColor = o.led;
+      ctx.shadowBlur = 6;
+      ctx.fillRect(12, -5, 2, 10);
+      ctx.shadowBlur = 0;
+      // ultrasonic pair
+      [-6, 6].forEach((y) => {
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(13.5, y, 3, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(14.2, y, 1.4, 0, TAU);
+        ctx.fill();
+      });
+      // camera
+      box({ x: 6, y: -2.6, w: 6, h: 5.2 }, "#0f172a", "#38bdf8", 1.2, 0.8);
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(11.2, 0, 1.6, 0, TAU);
+      ctx.fill();
+      // tray
+      box({ x: -12, y: -9.8, w: 18, h: 19.6 }, "#94a3b8", "#334155", 3.5, 1);
+      box({ x: -10.6, y: -8.4, w: 15.2, h: 16.8 }, "#cbd5e1", "#64748b", 2.5, 0.7);
+      if (o.tray.cargo) cargo(o.cargoKind, o.tray, o.time);
+      ctx.restore();
+    }
+
+    function cargo(kind, tray, time) {
+      const pulse = tray.state === "loading" ? 1 + Math.sin(time * 6) * 0.08 : 1;
+      const level = tray.state === "unloading" ? 0.25 + 0.75 * tray.level : 1;
+      ctx.save();
+      ctx.translate(-3, 0);
+      ctx.scale(pulse * (0.78 + 0.22 * level), pulse * (0.78 + 0.22 * level));
+      ctx.globalAlpha = level;
+      if (kind === "dish") {
+        ctx.fillStyle = "rgba(2,6,23,0.25)";
+        ctx.beginPath();
+        ctx.arc(0.8, 0.8, 6.6, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.6, 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(-1, 0.5, 2.8, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "#16a34a";
+        ctx.beginPath();
+        ctx.arc(1.8, -1.5, 1.5, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.arc(1.8, 2.2, 1.1, 0, TAU);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(2,6,23,0.25)";
+        ctx.fillRect(-5.2, -4.2, 12, 11);
+        box({ x: -6, y: -5, w: 12, h: 10 }, "#c2410c", "#7c2d12", 1, 0.8);
+        ctx.strokeStyle = "#fed7aa";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-6, 0);
+        ctx.lineTo(6, 0);
+        ctx.stroke();
+        ctx.fillStyle = "#fef3c7";
+        ctx.fillRect(-2, -3.6, 4, 2.2);
+      }
+      ctx.restore();
+    }
+
+    /* ----- sensing overlays ----- */
+    function cone(pose, scene, scenario, t, cfg) {
+      const sectors = View().coneSectors(pose, scene, cfg);
+      const range = 120 * L.scale;
+      const cx = sx(pose.x);
+      const cy = sy(pose.y);
+      sectors.forEach((sector) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, range, -sector.a1, -sector.a0);
+        ctx.closePath();
+        ctx.fillStyle = sector.color.css;
+        ctx.fill();
+        const mid = (sector.a0 + sector.a1) / 2;
+        text(sector.name + " " + Math.round(sector.score * 100), cx + Math.cos(mid) * range * 0.62, cy - Math.sin(mid) * range * 0.62, Math.max(8, 9 * L.scale), "rgba(248,250,252,0.85)", "center", 700);
+      });
+      ctx.strokeStyle = "rgba(226,232,240,0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(sectors[0].a1) * range, cy - Math.sin(sectors[0].a1) * range);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(sectors[2].a0) * range, cy - Math.sin(sectors[2].a0) * range);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, range, -sectors[0].a1, -sectors[2].a0, false);
+      ctx.stroke();
+      // zone rays stop where they hit something
+      const fov = (Number(cfg.FOV_DEG) * Math.PI) / 180;
+      [fov / 3, 0, -fov / 3].forEach((offset) => {
+        const hit = World().cast(pose.x, pose.y, pose.theta + offset, scenario, t, 120);
+        if (hit === null) return;
+        const hx = cx + Math.cos(pose.theta + offset) * hit * L.scale;
+        const hy = cy - Math.sin(pose.theta + offset) * hit * L.scale;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 3, 0, TAU);
+        ctx.fillStyle = "#fb7185";
+        ctx.fill();
+      });
+    }
+
+    function beam(pose, sensor, cfg) {
+      const dist = sensor.d === null || sensor.d === undefined ? 150 : Number(sensor.d);
+      const len = Math.min(dist, 500) * L.scale;
+      const half = (5 * Math.PI) / 180;
+      const cx = sx(pose.x + Math.cos(pose.theta) * 14);
+      const cy = sy(pose.y + Math.sin(pose.theta) * 14);
+      const ex = cx + Math.cos(pose.theta) * len;
+      const ey = cy - Math.sin(pose.theta) * len;
+      const grad = ctx.createLinearGradient(cx, cy, ex, ey);
+      grad.addColorStop(0, "rgba(34,211,238,0.55)");
+      grad.addColorStop(1, "rgba(34,211,238,0.06)");
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(pose.theta + half) * len, cy - Math.sin(pose.theta + half) * len);
+      ctx.lineTo(cx + Math.cos(pose.theta - half) * len, cy - Math.sin(pose.theta - half) * len);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+      if (sensor.d_status === "fault") {
+        pill("sensor fault", cx + Math.cos(pose.theta) * 40 * L.scale, cy - Math.sin(pose.theta) * 40 * L.scale, "#ef4444", Math.max(9, 10 * L.scale));
+        return;
+      }
+      if (sensor.d !== null && sensor.d !== undefined) {
+        const near = Number(sensor.d) <= Number(cfg.STOP_CM);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 4, 0, TAU);
+        ctx.fillStyle = near ? "#ef4444" : "#22d3ee";
+        ctx.fill();
+        pill(Math.round(sensor.d) + " cm", ex, ey - 14, near ? "#ef4444" : "#22d3ee", Math.max(9, 10 * L.scale));
+      }
+    }
+
+    function sightLines(pose, scene, targetId) {
+      (scene.markers || []).forEach((m) => {
+        if (Number(m.dist_cm) < 30) return;
+        const world = (last && last.scenario.markers.find((item) => Number(item.id) === Number(m.id))) || null;
+        if (!world) return;
+        const isTarget = targetId !== null && targetId !== undefined && Number(m.id) === Number(targetId);
+        const color = isTarget ? "#22c55e" : "#38bdf8";
+        ctx.beginPath();
+        ctx.moveTo(sx(pose.x), sy(pose.y));
+        ctx.lineTo(sx(world.x), sy(world.y));
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = rgba(color, 0.7);
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(sx(world.x), sy(world.y), 17 * L.scale + 5, 0, TAU);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        const bearing = Math.atan2(world.y - pose.y, world.x - pose.x) - pose.theta;
+        let deg = (bearing * 180) / Math.PI;
+        while (deg > 180) deg -= 360;
+        while (deg < -180) deg += 360;
+        if (isTarget) pill("locked  " + "id " + m.id + "  " + Math.round(m.dist_cm) + " cm  " + (deg >= 0 ? "L" : "R") + Math.abs(Math.round(deg)) + "\u00b0", sx(world.x), sy(world.y) - 30 * L.scale - 6, color, Math.max(8, 9 * L.scale));
+      });
+    }
+
+    function targetRing(m, time, locked) {
+      const radius = (24 + Math.sin(time * 4) * 4) * L.scale + 8;
+      ctx.beginPath();
+      ctx.arc(sx(m.x), sy(m.y), radius, 0, TAU);
+      ctx.strokeStyle = locked ? "rgba(34,197,94,0.9)" : "rgba(245,158,11,0.9)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    function sweep(pose, time) {
+      const cx = sx(pose.x);
+      const cy = sy(pose.y);
+      const r = 46 * L.scale;
+      const a = -pose.theta + time * 3.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, a - 0.9, a);
+      ctx.strokeStyle = "rgba(245,158,11,0.85)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.strokeStyle = "rgba(245,158,11,0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    function trail(points, color, dashed, width) {
+      if (!points || points.length < 2) return;
+      ctx.beginPath();
+      points.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(sx(p.x), sy(p.y));
+        else ctx.lineTo(sx(p.x), sy(p.y));
+      });
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([5, 5]);
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function ghost(pose) {
+      ctx.save();
+      ctx.translate(sx(pose.x), sy(pose.y));
+      ctx.rotate(-pose.theta);
+      ctx.scale(L.scale * 1.1, L.scale * 1.1);
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath();
+      ctx.moveTo(16, 0);
+      ctx.lineTo(-12, 10);
+      ctx.lineTo(-12, -10);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function scaleBar() {
+      const len = 100 * L.scale;
+      const x = L.ox + 6;
+      const y = L.oy + L.sh * L.scale + 16;
+      ctx.strokeStyle = "rgba(226,232,240,0.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + len, y);
+      ctx.moveTo(x, y - 4);
+      ctx.lineTo(x, y + 4);
+      ctx.moveTo(x + len, y - 4);
+      ctx.lineTo(x + len, y + 4);
+      ctx.stroke();
+      text("100 cm", x + len + 6, y, 10, "rgba(226,232,240,0.7)", "left", 600);
+    }
+
+    /* ----- main ----- */
+    function draw(frame) {
+      const scenario = frame.scenario;
+      if (!layout(scenario)) return;
+      last = frame;
+      const cfg = frame.cfg;
+      ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+      ctx.clearRect(0, 0, L.w, L.h);
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(0, 0, L.w, L.h);
+      if (!scenario) {
+        text("Loading room\u2026", L.w / 2, L.h / 2, 14, "#94a3b8", "center", 600);
+        return;
+      }
+      const t = frame.t;
+      const time = frame.time;
+      const dt = frame.dt || 0;
+      wheel.l += frame.wheels.left * dt;
+      wheel.r += frame.wheels.right * dt;
+
+      (scenario.zones || []).forEach(floorZone);
+      (scenario.zones || []).forEach(zoneLabel);
+      (scenario.decor || []).filter((d) => FLOOR_DECOR[d.kind]).forEach(decorItem);
+      (scenario.markers || []).forEach((m) => marker(m, { hover: Number(frame.hoverMarker) === Number(m.id) && frame.hoverMarker !== null }, cfg));
+
+      (scenario.obstacles || []).forEach((o) => {
+        if (o.kind === "rack") rack(o);
+        else if (o.kind === "table") table(o);
+        else if (o.kind === "door") door(o);
+        else wallRect(o);
+      });
+      (scenario.decor || []).filter((d) => !FLOOR_DECOR[d.kind] && !TOP_DECOR[d.kind]).forEach(decorItem);
+      (scenario.decor || []).filter((d) => TOP_DECOR[d.kind]).forEach(decorItem);
+      (scenario.walls || []).forEach(wallRect);
+
+      if (frame.showEstimate) {
+        trail(frame.estimateTrail, "rgba(251,191,36,0.85)", true, 1.5);
+        if (frame.estimate) ghost(frame.estimate);
+      }
+      trail(frame.trail, "rgba(34,211,238,0.6)", false, 2);
+
+      const pose = frame.pose;
+      if (pose) {
+        if (frame.showSensors && frame.scene) {
+          cone(pose, frame.scene, scenario, t, cfg);
+          sightLines(pose, frame.scene, frame.targetId);
+          beam(pose, frame.sensor || { d: null }, cfg);
+        }
+      }
+      const targetMarker = frame.targetId === null || frame.targetId === undefined ? null : (scenario.markers || []).find((m) => Number(m.id) === Number(frame.targetId));
+      if (targetMarker && frame.targetActive) {
+        const locked = !!(frame.scene && (frame.scene.markers || []).some((m) => Number(m.id) === Number(frame.targetId)));
+        targetRing(targetMarker, time, locked);
+      }
+      (scenario.actors || []).forEach((a) => person(a, t, scenario));
+      if (pose) {
+        if (frame.searching) sweep(pose, time);
+        robot(pose, { led: TONE[frame.tone] || "#94a3b8", tray: frame.tray, cargoKind: (scenario.cargo && scenario.cargo.kind) || "crate", time });
+        if (frame.pill) pill(frame.pill, sx(pose.x), sy(pose.y) - 34 * L.scale - 10, TONE[frame.tone] || "#94a3b8", Math.max(9, 10 * L.scale));
+      }
+      scaleBar();
+      if (frame.estop) {
+        ctx.strokeStyle = "rgba(239,68,68,0.9)";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(2.5, 2.5, L.w - 5, L.h - 5);
+        pill("E-STOP LATCHED", L.w / 2, 22, "#ef4444", 12);
+      } else if (frame.manual) {
+        pill("MANUAL", L.w / 2, 22, "#f59e0b", 12);
+      }
+    }
+
+    function pickMarker(px, py) {
+      if (!last || !last.scenario) return null;
+      let best = null;
+      let bestD = 28;
+      (last.scenario.markers || []).forEach((m) => {
+        const d = Math.hypot(sx(m.x) - px, sy(m.y) - py);
+        if (d < bestD) {
+          bestD = d;
+          best = Number(m.id);
+        }
+      });
+      return best;
+    }
+
+    function resetWheels() {
+      wheel.l = 0;
+      wheel.r = 0;
+    }
+
+    return { draw, pickMarker, resetWheels, layout: L };
+  }
+
+  /* The robot's own camera, drawn from the same scene packet the decision code reads. */
+  function drawCamera(canvas, frame) {
+    const ctx = canvas.getContext("2d");
+    const dpr = root.devicePixelRatio || 1;
+    const cw = canvas.clientWidth;
+    const ch = canvas.clientHeight;
+    if (!cw || !ch) return;
+    if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const horizon = ch * 0.46;
+    const wall = ctx.createLinearGradient(0, 0, 0, horizon);
+    wall.addColorStop(0, "#1e293b");
+    wall.addColorStop(1, "#334155");
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, cw, horizon);
+    const floor = ctx.createLinearGradient(0, horizon, 0, ch);
+    floor.addColorStop(0, "#475569");
+    floor.addColorStop(1, "#1e293b");
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, horizon, cw, ch - horizon);
+    ctx.strokeStyle = "rgba(148,163,184,0.18)";
+    ctx.lineWidth = 1;
+    for (let i = -6; i <= 6; i += 1) {
+      ctx.beginPath();
+      ctx.moveTo(cw / 2 + i * 8, horizon);
+      ctx.lineTo(cw / 2 + i * cw * 0.28, ch);
+      ctx.stroke();
+    }
+    const cfg = frame.cfg;
+    const scene = frame.scene;
+    const tol = Number(cfg.MARKER_CENTER_TOL);
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = "rgba(226,232,240,0.35)";
+    [0.5 - tol, 0.5 + tol].forEach((c) => {
+      ctx.beginPath();
+      ctx.moveTo(cw * c, 0);
+      ctx.lineTo(cw * c, ch);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    if (scene && scene.zones) {
+      ["L", "C", "R"].forEach((name, i) => {
+        const score = Number(scene.zones[name] || 0);
+        const colour = View().zoneColor(score);
+        const barH = ch * (0.08 + 0.55 * score);
+        ctx.fillStyle = colour.css;
+        ctx.fillRect((cw / 3) * i + 2, ch - barH, cw / 3 - 4, barH);
+        ctx.fillStyle = "rgba(248,250,252,0.9)";
+        ctx.font = "700 10px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(name + " " + Math.round(score * 100) + "%", (cw / 3) * i + cw / 6, ch - 4);
+      });
+    }
+    ((scene && scene.markers) || []).forEach((m) => {
+      const size = Math.max(14, Math.min(ch * 0.8, (Number(m.w) || 20) * (cw / 320)));
+      const x = Number(m.cx) * cw;
+      const y = horizon + (ch - horizon) * 0.1;
+      const isTarget = frame.targetId !== null && frame.targetId !== undefined && Number(m.id) === Number(frame.targetId);
+      const colour = isTarget ? "#22c55e" : "#38bdf8";
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(x - size / 2, y - size / 2, size, size);
+      const inner = size * 0.84;
+      ctx.fillStyle = "#020617";
+      ctx.fillRect(x - inner / 2, y - inner / 2, inner, inner);
+      const cell = inner / 6;
+      const bits = arucoBits(m.id);
+      ctx.fillStyle = "#f8fafc";
+      for (let i = 0; i < 16; i += 1) {
+        if (bits[i]) ctx.fillRect(x - inner / 2 + cell * ((i % 4) + 1), y - inner / 2 + cell * (Math.floor(i / 4) + 1), cell, cell);
+      }
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - size / 2 - 3, y - size / 2 - 3, size + 6, size + 6);
+      ctx.fillStyle = colour;
+      ctx.font = "700 10px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText("id " + m.id + " \u00b7 " + Math.round(m.dist_cm) + " cm", x, y - size / 2 - 8);
+    });
+    ctx.font = "700 10px system-ui, sans-serif";
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(248,250,252,0.85)";
+    ctx.fillText("ROBOT CAMERA", 8, 6);
+    ctx.textAlign = "right";
+    const sensor = frame.sensor || {};
+    ctx.fillStyle = sensor.d_status === "fault" ? "#f87171" : "rgba(248,250,252,0.85)";
+    ctx.fillText(sensor.d === null || sensor.d === undefined ? (sensor.d_status === "fault" ? "ultrasonic fault" : "no echo") : "echo " + Math.round(sensor.d) + " cm", cw - 8, 6);
+    if (!(scene && (scene.markers || []).length)) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(226,232,240,0.7)";
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.fillText("no marker in view", cw / 2, horizon);
+    }
+  }
+
+  root.RobotSimRender = { create, drawCamera };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const Logic = () => globalThis.RobotLogic;
+  const World = () => globalThis.RobotWorld;
+  const View = () => globalThis.RobotSimView;
+  const Draw = () => globalThis.RobotSimRender;
+  const Client = () => globalThis.RobotClient;
+  const cfg = () => globalThis.SHARED_CONFIG;
+  const $ = (id) => document.getElementById(id);
+
+  const DT = 100;
+  const DWELL_MS = 2500;
+  const TERMINAL = ["done", "failed", "halted", "cancelled"];
+  const SEEKING = ["assigned", "moving", "searching", "returning"];
+  const DOT = { ok: "bg-emerald-400", info: "bg-sky-400", warn: "bg-amber-400", danger: "bg-red-500", muted: "bg-slate-500" };
+  const VERDICT = {
+    pass: "border-emerald-500/60 bg-emerald-500/15 text-emerald-200",
+    fail: "border-red-500/60 bg-red-500/15 text-red-200",
+    running: "border-cyan-500/60 bg-cyan-500/15 text-cyan-200",
+    none: "border-slate-600 text-slate-300",
+  };
+
+  const canvas = $("world");
+  const camera = $("camera");
+  const renderer = Draw().create(canvas);
+
+  let scenario = null;
+  let state = null;
+  let prevPose = null;
+  let estimate = null;
+  let trail = [];
+  let estimateTrail = [];
+  let trips = [];
+  let queue = [];
+  let current = null;
+  let planned = 0;
+  let baseline = { collisions: 0, table_hits: 0, estops: 0 };
+  let running = false;
+  let manual = false;
+  let latched = false;
+  let acc = 0;
+  let lastTime = performance.now();
+  let lastPanel = 0;
+  let faultUntil = -1;
+  let tripStart = 0;
+  let missionSeq = 0;
+  let hover = null;
+  let route = [];
+  let serverBusy = false;
+  const keys = {};
+
+  /* ---------- scenario and world ---------- */
+
+  async function loadScenario(name) {
+    if (globalThis.SIM_SCENARIOS && globalThis.SIM_SCENARIOS[name]) return JSON.parse(JSON.stringify(globalThis.SIM_SCENARIOS[name]));
+    const response = await fetch("/sim/scenarios/" + name + ".json", { credentials: "same-origin" });
+    if (!response.ok) throw new Error("room " + name + " is unavailable");
+    return response.json();
+  }
+
+  function idleMission() {
+    return {
+      id: "", type: "", steps: [], index: 0, phase: "idle", target_marker: null, dwell_left_ms: 0, search_left_ms: 0,
+      arrive_count: 0, active: false, loop: false, paused_from: "", result: "", updated_ms: 0,
+    };
+  }
+
+  function counters() {
+    return { collisions: state.collisions, table_hits: state.table_hits, estops: state.estops };
+  }
+
+  function resetWorld() {
+    state = World().initialState(scenario, idleMission());
+    prevPose = Object.assign({}, state.pose);
+    estimate = Object.assign({}, state.pose);
+    trail = [];
+    estimateTrail = [];
+    trips = [];
+    queue = [];
+    current = null;
+    planned = 0;
+    baseline = counters();
+    running = false;
+    manual = false;
+    latched = false;
+    acc = 0;
+    faultUntil = -1;
+    renderer.resetWheels();
+    syncControls();
+  }
+
+  function startSpec(spec) {
+    const mission = Logic().makeMission(spec.type, spec.markers, state.now_ms, DWELL_MS, null, spec.type + "-" + missionSeq, undefined, !!spec.loop);
+    missionSeq += 1;
+    state.mission = mission;
+    current = spec;
+    tripStart = state.t_s;
+  }
+
+  function clearTrails() {
+    trail = [];
+    estimateTrail = [];
+    estimate = Object.assign({}, state.pose);
+  }
+
+  function runPreset() {
+    if (!scenario) return;
+    resetWorld();
+    const preset = View().presetFor(scenario);
+    planned = preset.repeat;
+    for (let i = 0; i < preset.repeat; i += 1) queue.push(Object.assign({}, preset, { label: "Trip " + (i + 1) }));
+    startSpec(queue.shift());
+    running = true;
+    syncControls();
+  }
+
+  function freeDrive(spec) {
+    if (!state) return;
+    if (latched) {
+      Client().toast("E-STOP is latched. Hold re-arm first.", "error");
+      return;
+    }
+    if (manual) setManual(false);
+    planned = 0;
+    trips = [];
+    queue = [];
+    baseline = counters();
+    clearTrails();
+    startSpec(spec);
+    running = true;
+    syncControls();
+  }
+
+  function goTo(id) {
+    const name = View().markerName(scenario, id);
+    freeDrive({ type: "goto", markers: [id], label: "Go to " + name });
+  }
+
+  function finishIfNeeded() {
+    const mission = state.mission;
+    if (!current || !mission || TERMINAL.indexOf(mission.phase) < 0) return;
+    trips.push({ phase: mission.phase, seconds: state.t_s - tripStart, label: current.label || mission.type, result: mission.result });
+    current = null;
+    if (mission.phase !== "done") queue = [];
+    if (queue.length) startSpec(queue.shift());
+    else {
+      running = false;
+      state.v_act = 0;
+      state.spin_act = 0;
+      state.last_executed = { v: 0, e: 0, spin: 0 };
+    }
+    syncControls();
+  }
+
+  /* ---------- manual drive and E-STOP ---------- */
+
+  function manualFromKeys() {
+    if (!state || state.mode.mode !== "manual") return;
+    let v = 0;
+    let spin = 0;
+    if (keys.w || keys.arrowup) v += 0.2;
+    if (keys.s || keys.arrowdown) v -= 0.2;
+    if (keys.a || keys.arrowleft) spin += 0.6;
+    if (keys.d || keys.arrowright) spin -= 0.6;
+    state.mode.manual_v = v;
+    state.mode.manual_spin = spin;
+    state.mode.manual_age_ms = 0;
+  }
+
+  function setManual(on) {
+    if (!state) return;
+    manual = on;
+    if (latched) {
+      syncControls();
+      return;
+    }
+    state.mode = { mode: on ? "manual" : "auto", armed: true, manual_v: 0, manual_spin: 0, manual_age_ms: 0 };
+    const mission = state.mission;
+    if (on && mission && mission.active && mission.phase !== "paused") {
+      mission.paused_from = mission.phase;
+      mission.phase = "paused";
+    } else if (!on && mission && mission.phase === "paused") {
+      mission.phase = mission.paused_from || "moving";
+      mission.paused_from = "";
+    }
+    if (on) running = true;
+    syncControls();
+  }
+
+  function simEstop() {
+    if (!state) return;
+    latched = true;
+    state.mode = { mode: "estop", armed: false, manual_v: 0, manual_spin: 0, manual_age_ms: 0 };
+    Client().toast("E-STOP latched in the simulator. Hold re-arm for 1 second.", "error");
+    if (!running) stepOnce();
+    syncControls();
+  }
+
+  function rearm() {
+    if (!state || !latched) return;
+    latched = false;
+    manual = false;
+    state.mode = { mode: "auto", armed: true, manual_v: 0, manual_spin: 0, manual_age_ms: 0 };
+    state.mission = idleMission();
+    queue = [];
+    current = null;
+    running = false;
+    Client().toast("Simulator re-armed.", "ok");
+    syncControls();
+  }
+
+  /* ---------- one tick ---------- */
+
+  function applyFaults() {
+    state.latency_ms = Number($("fault-latency").value || 0);
+    state.scene_age_ms = Number($("fault-scene").value || 0);
+    state.wifi_ok = !$("fault-wifi").checked;
+    state.force_sensor = state.t_s < faultUntil ? { d: null, d_status: "fault", age_ms: 0 } : null;
+  }
+
+  async function postServer() {
+    const token = $("sim-token").value.trim();
+    if (!$("sim-server").checked || !token || !state || serverBusy) return;
+    serverBusy = true;
+    const sensed = World().sense(state.pose, scenario, state.t_s, cfg());
+    try {
+      const response = await fetch("/sensor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token, "X-Proto-Version": "1" },
+        body: JSON.stringify({
+          seq: state.cmd_seq, d: sensed.sensor.d, d_status: sensed.sensor.d_status, ack_seq: state.cmd_seq,
+          cfg: globalThis.CONFIG_HASH, fw: "sim-page", scene: sensed.scene,
+        }),
+      });
+      const payload = await response.json();
+      $("sim-server-note").textContent = payload.ok ? "Server answered: " + payload.data.reason : "Server refused: " + payload.error.code;
+    } catch (err) {
+      $("sim-server-note").textContent = "Server unreachable.";
+    }
+    serverBusy = false;
+  }
+
+  function stepOnce() {
+    applyFaults();
+    manualFromKeys();
+    prevPose = Object.assign({}, state.pose);
+    state = World().step(state, scenario);
+    const executed = state.last_executed || { v: 0, e: 0, spin: 0 };
+    estimate = Logic().integrateCm(estimate, executed.v, executed.e, executed.spin, state.dt_ms / 1000);
+    trail.push(Object.assign({}, state.pose));
+    estimateTrail.push(Object.assign({}, estimate));
+    if (trail.length > 700) {
+      trail.shift();
+      estimateTrail.shift();
+    }
+    finishIfNeeded();
+    postServer();
+  }
+
+  /* ---------- picture ---------- */
+
+  function wheelCm() {
+    const half = Number(cfg().WHEEL_BASE_M) / 2;
+    return { left: (state.v_act - state.spin_act * half) * 100, right: (state.v_act + state.spin_act * half) * 100 };
+  }
+
+  function statusFor() {
+    return View().statusLine(state.mission, scenario, { estop: latched, manual });
+  }
+
+  function draw(now, simDt) {
+    if (!scenario || !state) {
+      renderer.draw({ scenario: null, cfg: cfg() });
+      return;
+    }
+    const alpha = running ? acc / DT : 1;
+    const pose = View().lerpPose(prevPose, state.pose, alpha);
+    const t = state.t_s + (running ? acc / 1000 : 0);
+    const sensed = World().sense(pose, scenario, t, cfg());
+    const sensor = state.force_sensor || sensed.sensor;
+    const mission = state.mission || idleMission();
+    const status = statusFor();
+    renderer.draw({
+      scenario, cfg: cfg(), pose, t, time: now / 1000, dt: simDt, wheels: wheelCm(),
+      scene: sensed.scene, sensor, trail, estimateTrail, estimate,
+      showEstimate: $("show-estimate").checked, showSensors: $("show-sensors").checked,
+      targetId: mission.target_marker, targetActive: !!mission.active && SEEKING.indexOf(mission.phase) >= 0,
+      searching: mission.phase === "searching" && !latched,
+      tray: View().trayState(mission), tone: status.tone, pill: "",
+      estop: latched, manual, hoverMarker: hover,
+    });
+    Draw().drawCamera(camera, { scene: sensed.scene, sensor, cfg: cfg(), targetId: mission.target_marker });
+  }
+
+  /* ---------- panels and controls ---------- */
+
+  function setText(id, value) {
+    const node = $(id);
+    if (node && node.textContent !== value) node.textContent = value;
+  }
+
+  function describeMission(mission) {
+    if (!mission || !mission.type) return "No mission";
+    const names = (mission.steps || []).filter((s) => s.kind === "go").map((s) => View().markerName(scenario, s.marker_id));
+    if (mission.type === "transport") return "Transport: " + names.slice(0, 2).join(" to ");
+    if (mission.type === "delivery") return "Delivery to " + names[0];
+    if (mission.type === "goto") return "Go to " + names.join(", then ") + (mission.loop ? " (loop)" : "");
+    return mission.type;
+  }
+
+  function updatePanels() {
+    if (!state || !scenario) return;
+    const mission = state.mission || idleMission();
+    const status = statusFor();
+    $("sim-status-dot").className = "h-2.5 w-2.5 shrink-0 rounded-full " + (DOT[status.tone] || DOT.muted);
+    setText("sim-status-label", status.label);
+    setText("sim-status-detail", status.detail);
+    setText("sim-time", state.t_s.toFixed(1));
+    setText("m-plan", describeMission(mission));
+    const stepCount = (mission.steps || []).length;
+    setText("m-step", stepCount ? Math.min(mission.index + 1, stepCount) + " of " + stepCount + ": " + View().stepTitle(mission, scenario) : "-");
+    setText("m-phase", mission.phase);
+    setText("m-tray", View().trayState(mission).text);
+
+    const sensed = World().sense(state.pose, scenario, state.t_s, cfg());
+    const sensor = state.force_sensor || sensed.sensor;
+    const stop = Number(cfg().STOP_CM);
+    setText("s-stop", String(stop));
+    if (sensor.d_status === "fault") setText("s-echo", "sensor fault");
+    else setText("s-echo", sensor.d === null || sensor.d === undefined ? "no echo" : Math.round(sensor.d) + " cm");
+    const echo = $("s-echo-bar");
+    const dist = sensor.d === null || sensor.d === undefined ? 0 : Math.min(Number(sensor.d), 200);
+    echo.style.width = (dist / 200) * 100 + "%";
+    echo.style.backgroundColor = sensor.d !== null && sensor.d !== undefined && sensor.d <= stop ? "#ef4444" : "#06b6d4";
+    ["L", "C", "R"].forEach((name) => {
+      const score = Number(sensed.scene.zones[name] || 0);
+      const bar = $("z-" + name);
+      bar.style.height = Math.round(score * 100) + "%";
+      bar.style.backgroundColor = View().zoneColor(score).solid;
+      setText("zv-" + name, Math.round(score * 100) + "%");
+    });
+    setText("s-reason", state.last_reason || "-");
+
+    const speed = state.v_act * 100;
+    setText("r-speed", speed.toFixed(0) + " cm/s" + (Math.abs(state.spin_act) > 0.05 ? ", turning" : ""));
+    const deg = (state.pose.theta * 180) / Math.PI;
+    setText("r-truth", Math.round(state.pose.x) + ", " + Math.round(state.pose.y) + " cm, " + Math.round(deg) + "\u00b0");
+    const edeg = (estimate.theta * 180) / Math.PI;
+    setText("r-est", Math.round(estimate.x) + ", " + Math.round(estimate.y) + " cm, " + Math.round(edeg) + "\u00b0");
+    setText("r-drift", Math.hypot(estimate.x - state.pose.x, estimate.y - state.pose.y).toFixed(1) + " cm");
+
+    updateOutcome();
+  }
+
+  function updateOutcome() {
+    const here = counters();
+    const snapshot = {
+      trips, planned,
+      collisions: here.collisions - baseline.collisions,
+      table_hits: here.table_hits - baseline.table_hits,
+      estops: here.estops - baseline.estops,
+    };
+    const result = View().outcome(snapshot, scenario);
+    const verdict = $("o-verdict");
+    const key = planned ? result.verdict : "none";
+    verdict.className = "rounded-full border px-2 py-0.5 text-xs font-semibold " + VERDICT[key];
+    if (planned) {
+      setText("o-label", result.label);
+      setText("o-verdict", result.verdict === "pass" ? "PASS" : result.verdict === "fail" ? "FAIL" : "running");
+      setText("o-detail", result.detail + ", " + snapshot.estops + " e-stop ticks");
+    } else {
+      setText("o-label", "Free drive");
+      setText("o-verdict", trips.length ? trips.length + (trips.length === 1 ? " run" : " runs") : "no run yet");
+      setText("o-detail", snapshot.collisions + " collisions" + (scenario.theme === "restaurant" ? ", " + snapshot.table_hits + " table hits" : "") + ", " + snapshot.estops + " e-stop ticks");
+    }
+    const list = $("o-trips");
+    const signature = trips.map((trip) => trip.label + trip.phase + trip.seconds.toFixed(1)).join("|");
+    if (list.dataset.sig !== signature) {
+      list.dataset.sig = signature;
+      list.textContent = "";
+      trips.forEach((trip) => {
+        const item = document.createElement("li");
+        item.className = "flex justify-between rounded bg-slate-950 px-2 py-1";
+        const left = document.createElement("span");
+        left.className = trip.phase === "done" ? "text-emerald-300" : "text-red-300";
+        left.textContent = trip.label + ": " + (trip.phase === "done" ? "done" : trip.result || trip.phase);
+        const right = document.createElement("span");
+        right.className = "font-mono text-slate-400";
+        right.textContent = trip.seconds.toFixed(1) + " s";
+        item.append(left, right);
+        list.append(item);
+      });
+    }
+  }
+
+  function syncControls() {
+    const playing = running && !latched;
+    $("sim-play").textContent = playing ? "Pause" : state && state.mission && state.mission.active ? "Resume" : "Play";
+    $("sim-status").classList.toggle("border-red-500", latched);
+    const auto = $("sim-auto");
+    const man = $("sim-manual");
+    auto.setAttribute("aria-pressed", String(!manual));
+    man.setAttribute("aria-pressed", String(manual));
+    auto.className = "flex-1 rounded-lg border px-3 py-2 text-sm " + (!manual ? "border-cyan-500/60 bg-cyan-500/15 text-cyan-100" : "border-slate-700 text-slate-200");
+    man.className = "flex-1 rounded-lg border px-3 py-2 text-sm " + (manual ? "border-amber-500/60 bg-amber-500/15 text-amber-100" : "border-slate-700 text-slate-200");
+    $("pad").classList.toggle("opacity-50", !manual);
+    setText("sim-mode", latched ? "E-STOP" : manual ? "Manual" : "Auto");
+    $("sim-mode").className = "rounded-full border px-2.5 py-1 text-xs " + (latched ? "border-red-500/60 text-red-200" : manual ? "border-amber-500/60 text-amber-200" : "border-slate-700 text-slate-300");
+    $("estop-card").classList.toggle("hidden", !latched);
+    $("route-go").disabled = !route.length;
+  }
+
+  function renderChips() {
+    const chips = $("dest-chips");
+    chips.textContent = "";
+    const select = $("route-add");
+    select.textContent = "";
+    View().destinations(scenario, cfg().HOME_MARKER_ID).forEach((dest) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.marker = String(dest.id);
+      button.className = "flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 hover:border-cyan-500 hover:bg-slate-800";
+      const dot = document.createElement("span");
+      dot.className = "h-2 w-2 rounded-full " + (dest.home ? "bg-emerald-400" : dest.role === "drop" ? "bg-amber-400" : dest.role === "pickup" ? "bg-sky-400" : "bg-teal-400");
+      const label = document.createElement("span");
+      label.textContent = (dest.home ? "Return to " : "Go to ") + dest.name;
+      button.append(dot, label);
+      button.addEventListener("click", () => {
+        goTo(dest.id);
+        button.blur();
+      });
+      chips.append(button);
+      const option = document.createElement("option");
+      option.value = String(dest.id);
+      option.textContent = dest.name;
+      select.append(option);
+    });
+    const preset = View().presetFor(scenario);
+    $("preset-run").textContent = "Run " + preset.label.replace(" x3", "") + " x" + preset.repeat;
+    renderRoute();
+  }
+
+  function renderRoute() {
+    const list = $("route-list");
+    list.textContent = "";
+    if (!route.length) {
+      const hint = document.createElement("span");
+      hint.className = "text-slate-500";
+      hint.textContent = "Add stops, then drive them in order. Shift-click a marker to add it.";
+      list.append(hint);
+    }
+    route.forEach((id, index) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "rounded-full border border-slate-700 bg-slate-950 px-2 py-1 text-slate-200 hover:border-red-400";
+      chip.textContent = index + 1 + ". " + View().markerName(scenario, id) + "  \u2715";
+      chip.title = "Remove this stop";
+      chip.addEventListener("click", () => {
+        route.splice(index, 1);
+        renderRoute();
+        syncControls();
+      });
+      list.append(chip);
+    });
+    $("route-go").disabled = !route.length;
+  }
+
+  /* ---------- wiring ---------- */
+
+  function blurAfter(node, handler) {
+    node.addEventListener("click", () => {
+      handler();
+      node.blur();
+    });
+  }
+
+  blurAfter($("sim-play"), () => {
+    if (!state) return;
+    if (latched) {
+      Client().toast("E-STOP is latched. Hold re-arm first.", "error");
+      return;
+    }
+    if (running) running = false;
+    else if (state.mission && state.mission.active) running = true;
+    else runPreset();
+    syncControls();
+  });
+  blurAfter($("sim-step"), () => {
+    if (state) stepOnce();
+  });
+  blurAfter($("sim-reset"), () => {
+    if (!scenario) return;
+    resetWorld();
+  });
+  blurAfter($("preset-run"), () => {
+    if (latched) {
+      Client().toast("E-STOP is latched. Hold re-arm first.", "error");
+      return;
+    }
+    runPreset();
+  });
+  blurAfter($("route-add-btn"), () => {
+    const id = Number($("route-add").value);
+    if (!Number.isNaN(id)) {
+      route.push(id);
+      renderRoute();
+    }
+  });
+  blurAfter($("route-clear"), () => {
+    route = [];
+    renderRoute();
+  });
+  blurAfter($("route-go"), () => {
+    if (!route.length) return;
+    freeDrive({ type: "goto", markers: route.slice(), loop: $("route-loop").checked, label: "Route" });
+  });
+  blurAfter($("sim-auto"), () => setManual(false));
+  blurAfter($("sim-manual"), () => setManual(true));
+  blurAfter($("fault-sensor"), () => {
+    if (state) faultUntil = state.t_s + 1;
+  });
+  blurAfter($("fault-clear"), () => {
+    $("fault-latency").value = "0";
+    $("fault-scene").value = "0";
+    $("fault-wifi").checked = false;
+    faultUntil = -1;
+  });
+
+  let rearmTimer = null;
+  const rearmButton = $("sim-rearm");
+  rearmButton.addEventListener("pointerdown", () => {
+    rearmTimer = setTimeout(rearm, 1000);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((name) => rearmButton.addEventListener(name, () => clearTimeout(rearmTimer)));
+  rearmButton.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.repeat) rearmTimer = setTimeout(rearm, 1000);
+  });
+  rearmButton.addEventListener("keyup", () => clearTimeout(rearmTimer));
+
+  $("sim-speed").addEventListener("change", () => $("sim-speed").blur());
+
+  document.querySelectorAll("#pad [data-key]").forEach((button) => {
+    const key = button.dataset.key;
+    button.addEventListener("pointerdown", () => { keys[key] = true; });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((name) => button.addEventListener(name, () => { keys[key] = false; }));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (document.body.dataset.page !== "sim") return;
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    const key = event.key.toLowerCase();
+    keys[key] = true;
+    if (manual && key.indexOf("arrow") === 0) event.preventDefault();
+  });
+  document.addEventListener("keyup", (event) => { keys[event.key.toLowerCase()] = false; });
+  window.addEventListener("blur", () => { Object.keys(keys).forEach((key) => { keys[key] = false; }); });
+
+  canvas.addEventListener("pointermove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    hover = renderer.pickMarker(event.clientX - rect.left, event.clientY - rect.top);
+    canvas.style.cursor = hover === null ? "default" : "pointer";
+  });
+  canvas.addEventListener("pointerleave", () => { hover = null; });
+  canvas.addEventListener("click", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const id = renderer.pickMarker(event.clientX - rect.left, event.clientY - rect.top);
+    if (id === null) return;
+    if (event.shiftKey) {
+      route.push(id);
+      renderRoute();
+      syncControls();
+    } else goTo(id);
+  });
+
+  $("scenario").addEventListener("change", async () => {
+    try {
+      scenario = await loadScenario($("scenario").value);
+    } catch (err) {
+      Client().toast(err.message, "error");
+      return;
+    }
+    route = [];
+    resetWorld();
+    renderChips();
+    $("scenario").blur();
+  });
+
+  Client().hooks.estop = simEstop;
+
+  function loop(now) {
+    const realDt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+    let simDt = 0;
+    if (state && running && !latched) {
+      const speed = Number($("sim-speed").value || 1);
+      acc += realDt * speed * 1000;
+      let guard = 0;
+      while (running && acc >= DT && guard < 60) {
+        acc -= DT;
+        stepOnce();
+        guard += 1;
+      }
+      if (guard >= 60) acc = 0;
+      simDt = realDt * speed;
+    } else if (state && latched && running) {
+      acc += realDt * 1000;
+      while (acc >= DT) {
+        acc -= DT;
+        stepOnce();
+      }
+    }
+    draw(now, simDt);
+    if (now - lastPanel > 200) {
+      lastPanel = now;
+      updatePanels();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  async function boot() {
+    const wanted = new URLSearchParams(location.search).get("room");
+    const name = wanted === "restaurant" ? "restaurant" : $("scenario").value;
+    $("scenario").value = name;
+    try {
+      scenario = await loadScenario(name);
+    } catch (err) {
+      Client().toast(err.message, "error");
+      return;
+    }
+    resetWorld();
+    renderChips();
+    updatePanels();
+  }
+
+  globalThis.RobotSimPage = {
+    snapshot: () => ({ state, trips, planned, running, latched, manual, trail: trail.length, estimate }),
+    runPreset,
+    goTo,
+  };
+  boot();
+  requestAnimationFrame(loop);
+})();
+
+</script>
+
+</body>
+</html>

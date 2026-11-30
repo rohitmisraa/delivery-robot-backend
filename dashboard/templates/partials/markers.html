@@ -1,0 +1,15 @@
+<table class="w-full text-left text-sm">
+  <thead class="text-xs uppercase text-slate-500"><tr><th class="py-1">Id</th><th>Name</th><th>Role</th><th>cm</th></tr></thead>
+  <tbody>
+    {% for marker in markers %}
+    <tr class="border-t border-slate-800">
+      <td class="py-1 font-mono">{{ marker.marker_id }}</td>
+      <td>{{ marker.name }}</td>
+      <td>{{ marker.role }}</td>
+      <td class="font-mono text-xs">{{ marker.x_cm }}, {{ marker.y_cm }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="py-2 text-slate-500">No markers yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

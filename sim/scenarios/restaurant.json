@@ -1,0 +1,56 @@
+{
+  "name": "restaurant",
+  "title": "Restaurant",
+  "theme": "restaurant",
+  "width": 800,
+  "height": 600,
+  "cargo": {"kind": "dish", "label": "Dinner"},
+  "robot": {"x": 90, "y": 140, "theta": 0, "face_marker": 4},
+  "markers": [
+    {"id": 0, "x": 90, "y": 140, "role": "home", "name": "Pass"},
+    {"id": 4, "x": 300, "y": 300, "role": "table", "name": "Table 1"},
+    {"id": 5, "x": 520, "y": 220, "role": "table", "name": "Table 2"}
+  ],
+  "obstacles": [
+    {"name": "table1", "kind": "table", "x": 260, "y": 360, "w": 80, "h": 70},
+    {"name": "table2", "kind": "table", "x": 480, "y": 280, "w": 80, "h": 70},
+    {"name": "door", "kind": "door", "x": 700, "y": 80, "w": 30, "h": 120}
+  ],
+  "actors": [
+    {"name": "waiter1", "radius": 14, "speed": 24, "path": [{"x": 180, "y": 540}, {"x": 620, "y": 540}]},
+    {"name": "waiter2", "radius": 14, "speed": 18, "path": [{"x": 640, "y": 500}, {"x": 640, "y": 160}]}
+  ],
+  "walls": [
+    {"name": "south", "kind": "wall", "x": -30, "y": -30, "w": 860, "h": 30},
+    {"name": "north", "kind": "wall", "x": -30, "y": 600, "w": 860, "h": 30},
+    {"name": "west", "kind": "wall", "x": -30, "y": -30, "w": 30, "h": 660},
+    {"name": "east", "kind": "wall", "x": 800, "y": -30, "w": 30, "h": 660}
+  ],
+  "zones": [
+    {"name": "Dining room", "x": 0, "y": 0, "w": 800, "h": 600, "floor": "wood", "tint": "#7c4a24", "label_at": {"x": 560, "y": 560}},
+    {"name": "Kitchen", "x": 0, "y": 0, "w": 210, "h": 270, "floor": "tile", "tint": "#cbd5e1", "label_at": {"x": 105, "y": 252}},
+    {"name": "Entrance", "x": 660, "y": 40, "w": 140, "h": 200, "floor": "mat", "tint": "#334155", "label_at": {"x": 730, "y": 222}}
+  ],
+  "decor": [
+    {"kind": "rug", "x": 210, "y": 330, "w": 260, "h": 190, "color": "#7f1d1d"},
+    {"kind": "fridge", "x": 14, "y": 14, "w": 52, "h": 40, "label": "Fridge"},
+    {"kind": "stove", "x": 74, "y": 14, "w": 76, "h": 40, "label": "Stove"},
+    {"kind": "sink", "x": 158, "y": 14, "w": 44, "h": 40, "label": "Sink"},
+    {"kind": "counter", "x": 14, "y": 214, "w": 130, "h": 28, "label": "Pass counter"},
+    {"kind": "window", "x": 300, "y": 592, "w": 90, "h": 8},
+    {"kind": "window", "x": 460, "y": 592, "w": 90, "h": 8},
+    {"kind": "window", "x": 620, "y": 592, "w": 90, "h": 8},
+    {"kind": "chair", "x": 238, "y": 380, "w": 18, "h": 30, "color": "#92400e"},
+    {"kind": "chair", "x": 344, "y": 380, "w": 18, "h": 30, "color": "#92400e"},
+    {"kind": "chair", "x": 275, "y": 434, "w": 30, "h": 18, "color": "#92400e"},
+    {"kind": "chair", "x": 458, "y": 296, "w": 18, "h": 30, "color": "#92400e"},
+    {"kind": "chair", "x": 564, "y": 296, "w": 18, "h": 30, "color": "#92400e"},
+    {"kind": "chair", "x": 500, "y": 354, "w": 30, "h": 18, "color": "#92400e"},
+    {"kind": "setting", "x": 270, "y": 372, "w": 60, "h": 46},
+    {"kind": "setting", "x": 490, "y": 290, "w": 60, "h": 50},
+    {"kind": "plant", "x": 756, "y": 548, "w": 30, "h": 30},
+    {"kind": "plant", "x": 20, "y": 548, "w": 30, "h": 30},
+    {"kind": "plant", "x": 756, "y": 300, "w": 28, "h": 28},
+    {"kind": "sign", "x": 330, "y": 560, "w": 140, "h": 18, "label": "RESTAURANT"}
+  ]
+}

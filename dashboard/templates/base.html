@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot · {{ page_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/uPlot.min.css') }}">
+  <script src="{{ url_for('static', filename='config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/logic.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/world.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/robotclient.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/alpine-app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='vendor/alpine-csp.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='vendor/htmx.min.js') }}" defer></script>
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100" data-page="{{ page }}" data-auth="{{ 'on' if auth_on else 'off' }}" data-hash="{{ config_hash }}">
+  {% if not auth_on %}
+  <div class="bg-red-700 px-4 py-1 text-center text-xs font-semibold text-white">AUTH DISABLED (LAN) — loopback only</div>
+  {% endif %}
+
+  <header class="sticky top-0 z-40 flex items-center gap-3 border-b border-slate-800 bg-slate-950/95 px-3 py-2 backdrop-blur md:px-4">
+    <button id="nav-toggle" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-lg leading-none text-slate-200 md:hidden" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open menu">&#9776;</button>
+    <div class="flex min-w-0 flex-col leading-tight">
+      <span class="text-[10px] uppercase tracking-widest text-slate-500">Robot control room</span>
+      <h1 class="truncate text-base font-semibold text-cyan-200">{{ page_title }}</h1>
+    </div>
+    <div class="ml-auto flex items-center gap-3">
+      <span data-clock class="hidden text-xs text-slate-400 sm:inline">--:--:--</span>
+      <button id="global-estop" type="button" class="rounded-xl bg-red-600 px-5 py-2 text-base font-bold tracking-wide text-white shadow shadow-red-900/40 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-300" aria-keyshortcuts="Escape" title="Emergency stop (Esc)">E-STOP</button>
+    </div>
+  </header>
+
+  <div id="nav-drawer" class="fixed inset-0 z-50 hidden md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div id="nav-backdrop" class="absolute inset-0 bg-black/60"></div>
+    <nav class="absolute left-0 top-0 flex h-full w-64 flex-col gap-1 border-r border-slate-800 bg-slate-900 p-4">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="text-lg font-semibold text-cyan-300">Robot</span>
+        <button id="nav-close" type="button" class="rounded-lg border border-slate-700 px-3 py-1 text-sm" aria-label="Close menu">Close</button>
+      </div>
+      {% for key, label, endpoint in nav %}
+      <a class="rounded-lg px-3 py-3 text-sm {% if page == key %}bg-cyan-500/15 text-cyan-200{% else %}text-slate-300 hover:bg-slate-800{% endif %}" href="{{ url_for(endpoint) }}" {% if page == key %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <div class="flex">
+    <aside class="sticky top-[52px] hidden h-[calc(100vh-52px)] w-52 shrink-0 flex-col border-r border-slate-800 bg-slate-900 p-3 md:flex">
+      <nav class="flex flex-col gap-1">
+        {% for key, label, endpoint in nav %}
+        <a class="rounded-lg px-3 py-2 text-sm {% if page == key %}bg-cyan-500/15 text-cyan-200{% else %}text-slate-300 hover:bg-slate-800{% endif %}" href="{{ url_for(endpoint) }}" {% if page == key %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="mt-auto pt-6 text-xs text-slate-500">
+        <div data-clock>--:--:--</div>
+        <div>cfg {{ config_hash }}</div>
+      </div>
+    </aside>
+    <main class="min-w-0 flex-1 p-3 md:p-4">
+      {% block body %}{% endblock %}
+    </main>
+  </div>
+
+  <div id="toasts" class="pointer-events-none fixed bottom-4 left-4 z-50 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2"></div>
+  <div id="alpine-root" x-data="shell" class="hidden"></div>
+  <div id="live-region" class="sr-only" aria-live="assertive"></div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

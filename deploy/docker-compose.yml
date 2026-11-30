@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: always
+    environment:
+      ROBOT_SERVER_MODE: vps
+      ROBOT_AUTH_REQUIRED: "true"
+      ROBOT_JWT_SECRET: ${ROBOT_JWT_SECRET:?set a secret}
+      ROBOT_ALERT_WEBHOOK_URL: ${ROBOT_ALERT_WEBHOOK_URL:-}
+      ROBOT_DB_PATH: /data/robot.db
+      ROBOT_LOG_DIR: /data/logs
+    volumes:
+      - robot-data:/data
+    expose:
+      - "8000"
+  caddy:
+    image: caddy:2
+    restart: always
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set the public hostname}
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  robot-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+  <h2 class="mb-3 text-lg font-semibold">Settings</h2>
+  <p class="mb-2 text-sm text-slate-400">Shared config is read-only here. Change <span class="font-mono">server/config.py</span> and run <span class="font-mono">tools/gen_config.py</span>.</p>
+  <pre id="settings-config" class="max-h-[28rem] overflow-auto text-xs text-slate-300"></pre>
+  <div id="settings-keys" class="mt-4"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

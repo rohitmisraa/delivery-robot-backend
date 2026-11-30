@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_21rem]">
+  <section class="min-w-0 space-y-3">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <label class="flex items-center gap-2 text-xs text-slate-400">
+          Room
+          <select id="scenario" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm text-slate-100">
+            <option value="factory">Factory floor</option>
+            <option value="restaurant">Restaurant</option>
+          </select>
+        </label>
+        <div id="sim-status" class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm" role="status">
+          <span id="sim-status-dot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-500"></span>
+          <span id="sim-status-label" class="truncate font-semibold text-slate-100">Idle</span>
+          <span id="sim-status-detail" class="hidden truncate text-xs text-slate-400 sm:inline">Pick a place or press Play.</span>
+        </div>
+        <span id="sim-mode" class="rounded-full border border-slate-700 px-2.5 py-1 text-xs text-slate-300">Auto</span>
+      </div>
+
+      <div class="relative aspect-[43/33] w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+        <canvas id="world" class="absolute inset-0 h-full w-full" aria-label="Top-down view of the robot in the room"></canvas>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Playback">
+        <button id="sim-play" type="button" class="rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500">Play</button>
+        <button id="sim-step" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800" title="Advance one 100 ms tick">Step</button>
+        <button id="sim-reset" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800">Reset</button>
+        <label class="flex items-center gap-2 text-xs text-slate-400">
+          Speed
+          <select id="sim-speed" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-sm text-slate-100">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+            <option value="8">8x</option>
+          </select>
+        </label>
+        <span class="ml-auto font-mono text-xs text-slate-400">sim <span id="sim-time">0.0</span> s</span>
+      </div>
+      <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+        <label class="flex items-center gap-1.5"><input id="show-sensors" type="checkbox" checked> Show what the robot senses</label>
+        <label class="flex items-center gap-1.5"><input id="show-estimate" type="checkbox" checked> Show the robot's own estimate (dashed)</label>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <div class="mb-2 flex flex-wrap items-center gap-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Go to</h3>
+        <span class="text-xs text-slate-500">Tap a place, or click its marker on the map.</span>
+      </div>
+      <div id="dest-chips" class="flex flex-wrap gap-2"></div>
+      <div class="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
+        <div>
+          <div class="mb-1 flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-400">Route</h3>
+            <select id="route-add" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100"></select>
+            <button id="route-add-btn" type="button" class="rounded-lg border border-slate-700 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800">Add stop</button>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300"><input id="route-loop" type="checkbox"> Loop</label>
+          </div>
+          <div id="route-list" class="flex min-h-[2rem] flex-wrap items-center gap-1.5 text-xs text-slate-300"></div>
+        </div>
+        <div class="flex flex-wrap items-end gap-2">
+          <button id="route-go" type="button" class="rounded-lg bg-cyan-700 px-3 py-2 text-sm font-semibold text-white hover:bg-cyan-600 disabled:opacity-40" disabled>Drive route</button>
+          <button id="route-clear" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800">Clear</button>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800 pt-3">
+        <button id="preset-run" type="button" class="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-600">Run preset</button>
+        <span id="preset-note" class="text-xs text-slate-400">Three trips from the start, checked like the software trial.</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="min-w-0 space-y-3 text-sm">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Robot camera</h3>
+      <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
+        <canvas id="camera" class="absolute inset-0 h-full w-full" aria-label="What the robot camera sees"></canvas>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Mission</h3>
+      <dl id="panel-mission" class="grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-1 text-xs">
+        <dt class="text-slate-500">Plan</dt><dd id="m-plan" class="text-slate-200">No mission</dd>
+        <dt class="text-slate-500">Step</dt><dd id="m-step" class="text-slate-200">-</dd>
+        <dt class="text-slate-500">Phase</dt><dd id="m-phase" class="font-mono text-cyan-200">idle</dd>
+        <dt class="text-slate-500">Tray</dt><dd id="m-tray" class="text-slate-200">Tray empty</dd>
+      </dl>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Sensors</h3>
+      <div class="mb-2 text-xs">
+        <div class="mb-1 flex justify-between text-slate-400"><span>Ultrasonic echo</span><span id="s-echo" class="font-mono text-slate-100">-</span></div>
+        <div class="relative h-2 rounded-full bg-slate-800">
+          <div id="s-echo-bar" class="h-2 rounded-full bg-cyan-500"></div>
+        </div>
+        <div class="mt-1 text-[10px] text-slate-500">Stops the robot under <span id="s-stop">30</span> cm</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-L" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Left</span> <span id="zv-L" class="font-mono text-slate-200">0</span></div>
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-C" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Centre</span> <span id="zv-C" class="font-mono text-slate-200">0</span></div>
+        <div><div class="mb-1 flex h-10 items-end overflow-hidden rounded bg-slate-800"><div id="z-R" class="w-full bg-emerald-500"></div></div><span class="text-slate-400">Right</span> <span id="zv-R" class="font-mono text-slate-200">0</span></div>
+      </div>
+      <p class="mt-2 text-[11px] text-slate-500">Zone bars show how blocked each third of the view is. Rule in use: <span id="s-reason" class="font-mono text-slate-300">-</span></p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Robot</h3>
+      <dl class="grid grid-cols-[6.5rem_1fr] gap-x-2 gap-y-1 text-xs">
+        <dt class="text-slate-500">Speed</dt><dd id="r-speed" class="font-mono text-slate-200">0 cm/s</dd>
+        <dt class="text-slate-500">True position</dt><dd id="r-truth" class="font-mono text-slate-200">-</dd>
+        <dt class="text-slate-500">Robot thinks</dt><dd id="r-est" class="font-mono text-amber-200">-</dd>
+        <dt class="text-slate-500">Drift</dt><dd id="r-drift" class="font-mono text-slate-200">0 cm</dd>
+      </dl>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Drive</h3>
+      <div class="mb-2 flex gap-2">
+        <button id="sim-auto" type="button" class="flex-1 rounded-lg border border-cyan-500/60 bg-cyan-500/15 px-3 py-2 text-sm text-cyan-100" aria-pressed="true">Auto</button>
+        <button id="sim-manual" type="button" class="flex-1 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200" aria-pressed="false">Manual</button>
+      </div>
+      <div id="pad" class="mx-auto grid w-40 grid-cols-3 gap-1 opacity-50" aria-label="Manual drive pad">
+        <span></span><button type="button" data-key="w" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9650;</button><span></span>
+        <button type="button" data-key="a" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9664;</button>
+        <button type="button" data-key="s" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9660;</button>
+        <button type="button" data-key="d" class="rounded-lg border border-slate-700 bg-slate-950 py-2 text-lg">&#9654;</button>
+      </div>
+      <p class="mt-2 text-center text-[11px] text-slate-500">W A S D or arrow keys in Manual. Space or Esc is E-STOP.</p>
+      <div id="estop-card" class="mt-3 hidden rounded-lg border border-red-500/50 bg-red-950/40 p-2 text-xs text-red-100">
+        <div class="mb-2 font-semibold">E-STOP is latched. The robot will not move.</div>
+        <button id="sim-rearm" type="button" class="w-full rounded-lg border border-amber-500/50 px-3 py-2 text-sm text-amber-100">Hold 1 second to re-arm</button>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Outcome</h3>
+      <div class="mb-2 flex items-center gap-2">
+        <span id="o-label" class="text-xs text-slate-300">-</span>
+        <span id="o-verdict" class="rounded-full border border-slate-600 px-2 py-0.5 text-xs font-semibold text-slate-300">no run yet</span>
+      </div>
+      <div id="o-detail" class="mb-2 text-xs text-slate-400">Press Play or pick a place.</div>
+      <ul id="o-trips" class="space-y-1 text-xs"></ul>
+    </div>
+
+    <details class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wide text-slate-400">Fault injection</summary>
+      <div class="mt-3 flex flex-col gap-2">
+        <button id="fault-sensor" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-800">Break the distance sensor for 1 s</button>
+        <label class="text-xs text-slate-400">Link delay (ms)
+          <input id="fault-latency" type="number" value="0" min="0" max="2000" class="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100">
+        </label>
+        <label class="text-xs text-slate-400">Camera data age (ms)
+          <input id="fault-scene" type="number" value="0" min="0" max="5000" class="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100">
+        </label>
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="fault-wifi" type="checkbox"> Wi-Fi down</label>
+        <button id="fault-clear" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-800">Clear faults</button>
+      </div>
+    </details>
+
+    <details class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+      <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wide text-slate-400">Send to a real server</summary>
+      <div class="mt-3 space-y-2">
+        <input id="sim-token" placeholder="sim device token" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100">
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input id="sim-server" type="checkbox"> Also POST /sensor each tick</label>
+        <p id="sim-server-note" class="text-xs text-slate-500">Off. The simulator runs entirely in this page.</p>
+      </div>
+    </details>
+    <p class="px-1 text-[11px] text-slate-500">This page runs the same decide() as the server, in the browser. Nothing here is a second driving policy.</p>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sim_viewmodel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sim_render.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sim_page.js') }}"></script>
+{% endblock %}

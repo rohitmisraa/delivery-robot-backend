@@ -49,10 +49,11 @@
 #define ROBOT_OTA_PASSWORD ""
 #endif
 
-static const char *FW_VERSION = "cam-2.0";
+static const char *FW_VERSION = "cam-2.1";
 static const char *OTA_HOSTNAME = "robot-cam";
 static const int PIN_LED = 33;            /* small red LED on the back, LOW = on */
-static const uint32_t FRAME_PERIOD_MS = 200;  /* ~5 fps; server allows 10/s */
+static const uint32_t FRAME_PERIOD_MS = 110;  /* per sender; server allows 10 frames/s */
+static const int SENDERS = 2;                 /* parallel uploads hide the ~0.7 s VPS round trip */
 static const uint32_t CAMERA_RETRY_MS = 5000;
 static const uint32_t HTTP_TIMEOUT_MS = 2000;
 
@@ -61,15 +62,20 @@ static esp_err_t camera_err = ESP_OK;
 static uint32_t last_camera_try = 0;
 static volatile bool ota_active = false;
 
+static portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t seq = 0;
-static uint32_t frames_ok = 0, frames_failed = 0, capture_failed = 0;
-static int last_http_code = 0;
-static uint32_t last_rtt_ms = 0, last_ok_ms = 0, last_frame_bytes = 0;
-static String last_error = "";
+static volatile uint32_t frames_ok = 0, frames_failed = 0, capture_failed = 0;
+static volatile int last_http_code = 0;
+static volatile uint32_t last_rtt_ms = 0, last_ok_ms = 0, last_frame_bytes = 0;
+static char last_error[48] = "";
 
-static WiFiClientSecure secureClient;
-static WiFiClient plainClient;
-static HTTPClient http;
+static void setError(const char *text) {
+  portENTER_CRITICAL(&mux);
+  strncpy(last_error, text, sizeof(last_error) - 1);
+  last_error[sizeof(last_error) - 1] = 0;
+  portEXIT_CRITICAL(&mux);
+}
+
 static WebServer localServer(80);
 
 static bool isHttps() { return strncmp(NET_SERVER, "https://", 8) == 0; }
@@ -111,9 +117,9 @@ static bool initCamera() {
   config.xclk_freq_hz = 20000000;
   config.pixel_format = PIXFORMAT_JPEG;
   config.frame_size = FRAMESIZE_QVGA;  /* 320x240: what the vision pipeline expects */
-  config.jpeg_quality = 14;
+  config.jpeg_quality = 16;  /* smaller frames upload faster; still clear at QVGA */
   if (psramFound()) {
-    config.fb_count = 2;
+    config.fb_count = 3;
     config.fb_location = CAMERA_FB_IN_PSRAM;
     config.grab_mode = CAMERA_GRAB_LATEST;  /* always the newest frame, low lag */
   } else {
@@ -139,37 +145,76 @@ static void syncClockOnce() {
   done = time(nullptr) >= 1700000000;
 }
 
-static void postFrame(camera_fb_t *fb) {
-  if (isHttps()) syncClockOnce();
-  const String url = String(NET_SERVER) + "/frame?seq=" + String(++seq) + "&capture_ms=" + String(millis());
-  const bool begun = isHttps() ? http.begin(secureClient, url) : http.begin(plainClient, url);
-  if (!begun) {
-    frames_failed++;
-    last_error = "http.begin failed";
-    return;
-  }
-  http.addHeader("Content-Type", "image/jpeg");
-  http.addHeader("Authorization", String("Bearer ") + NET_TOKEN);
-  http.addHeader("X-Proto-Version", "1");
-  const uint32_t t0 = millis();
-  const int code = http.POST(fb->buf, fb->len);
-  last_rtt_ms = millis() - t0;
-  last_http_code = code;
-  last_frame_bytes = fb->len;
-  if (code == 204 || code == 200) {
-    frames_ok++;
-    last_ok_ms = millis();
-    last_error = "";
-    http.end();  /* keep-alive: connection stays open for the next frame */
-  } else {
-    frames_failed++;
-    last_error = code > 0 ? String("server replied HTTP ") + code : HTTPClient::errorToString(code);
-    http.end();
-    if (code == 401 || code == 403) delay(3000);  /* bad token: don't hammer the server */
+/* One sender = one keep-alive connection. SENDERS of them run in parallel so a new frame
+ * leaves while the previous upload is still waiting for the server's reply. */
+static void senderTask(void *arg) {
+  const int id = (int)(intptr_t)arg;
+  WiFiClientSecure secureClient;
+  WiFiClient plainClient;
+  secureClient.setCACert(CA_ROOTS_PEM);
+  secureClient.setTimeout(HTTP_TIMEOUT_MS / 1000 + 1);
+  HTTPClient http;
+  http.setReuse(true);
+  http.setTimeout(HTTP_TIMEOUT_MS);
+  http.setConnectTimeout(4000);
+  vTaskDelay(pdMS_TO_TICKS(id * FRAME_PERIOD_MS / 2));  /* stagger the senders */
+
+  for (;;) {
+    const uint32_t started = millis();
+    if (ota_active || !camera_ok || WiFi.status() != WL_CONNECTED) {
+      vTaskDelay(pdMS_TO_TICKS(200));
+      continue;
+    }
+    if (isHttps()) syncClockOnce();
+    camera_fb_t *fb = esp_camera_fb_get();
+    if (!fb) {
+      capture_failed++;
+      vTaskDelay(pdMS_TO_TICKS(50));
+      continue;
+    }
+    portENTER_CRITICAL(&mux);
+    const uint32_t my_seq = ++seq;
+    portEXIT_CRITICAL(&mux);
+    const String url = String(NET_SERVER) + "/frame?seq=" + String(my_seq) + "&capture_ms=" + String(millis());
+    const bool begun = isHttps() ? http.begin(secureClient, url) : http.begin(plainClient, url);
+    int code = -1;
+    if (begun) {
+      http.addHeader("Content-Type", "image/jpeg");
+      http.addHeader("Authorization", String("Bearer ") + NET_TOKEN);
+      http.addHeader("X-Proto-Version", "1");
+      const uint32_t t0 = millis();
+      code = http.POST(fb->buf, fb->len);
+      last_rtt_ms = millis() - t0;
+      last_frame_bytes = fb->len;
+    }
+    esp_camera_fb_return(fb);  /* nothing is kept: a failed frame is simply dropped */
+    last_http_code = code;
+    if (code == 204 || code == 200) {
+      frames_ok++;
+      last_ok_ms = millis();
+      setError("");
+      http.end();  /* keep-alive: the connection stays open for the next frame */
+    } else {
+      frames_failed++;
+      char text[48];
+      if (!begun) snprintf(text, sizeof(text), "http.begin failed");
+      else if (code > 0) snprintf(text, sizeof(text), "server replied HTTP %d", code);
+      else snprintf(text, sizeof(text), "%s", HTTPClient::errorToString(code).c_str());
+      setError(text);
+      http.end();
+      vTaskDelay(pdMS_TO_TICKS(code == 401 || code == 403 ? 3000 : 300));
+      continue;
+    }
+    const uint32_t spent = millis() - started;
+    if (spent < FRAME_PERIOD_MS) vTaskDelay(pdMS_TO_TICKS(FRAME_PERIOD_MS - spent));
   }
 }
 
 static void handleHealth() {
+  char err[48];
+  portENTER_CRITICAL(&mux);
+  strcpy(err, last_error);
+  portEXIT_CRITICAL(&mux);
   char json[640];
   snprintf(json, sizeof(json),
            "{\"fw\":\"%s\",\"cfg\":\"%s\",\"server\":\"%s\",\"camera_ok\":%s,\"camera_error\":\"0x%x\",\"last_reset\":\"%s\","
@@ -177,9 +222,9 @@ static void handleHealth() {
            "\"capture_failed\":%lu,\"frame_bytes\":%lu,\"error\":\"%s\"},"
            "\"wifi_rssi\":%d,\"uptime_ms\":%lu,\"psram\":%s,\"free_heap\":%u}",
            FW_VERSION, CONFIG_HASH, NET_SERVER, camera_ok ? "true" : "false", (unsigned)camera_err, resetReasonText(),
-           (last_ok_ms && millis() - last_ok_ms < 3000) ? "true" : "false", last_http_code,
+           (last_ok_ms && millis() - last_ok_ms < 3000) ? "true" : "false", (int)last_http_code,
            (unsigned long)last_rtt_ms, (unsigned long)frames_ok, (unsigned long)frames_failed,
-           (unsigned long)capture_failed, (unsigned long)last_frame_bytes, last_error.c_str(), WiFi.RSSI(),
+           (unsigned long)capture_failed, (unsigned long)last_frame_bytes, err, WiFi.RSSI(),
            (unsigned long)millis(), psramFound() ? "true" : "false", (unsigned)ESP.getFreeHeap());
   localServer.sendHeader("Access-Control-Allow-Origin", "*");
   localServer.send(200, "application/json", json);
@@ -227,12 +272,6 @@ void setup() {
   WiFi.setAutoReconnect(false);
   WiFi.begin(NET_SSID, NET_PASS);
 
-  secureClient.setCACert(CA_ROOTS_PEM);
-  secureClient.setTimeout(HTTP_TIMEOUT_MS / 1000 + 1);
-  http.setReuse(true);
-  http.setTimeout(HTTP_TIMEOUT_MS);
-  http.setConnectTimeout(4000);
-
   ArduinoOTA.setHostname(OTA_HOSTNAME);
   if (strlen(ROBOT_OTA_PASSWORD) > 0) ArduinoOTA.setPassword(ROBOT_OTA_PASSWORD);
   ArduinoOTA.onStart([]() { ota_active = true; });
@@ -242,10 +281,13 @@ void setup() {
   localServer.on("/health", handleHealth);
   localServer.on("/capture.jpg", handleCapture);
   localServer.begin();
+
+  for (int i = 0; i < SENDERS; i++) {
+    xTaskCreatePinnedToCore(senderTask, i ? "send1" : "send0", 10240, (void *)(intptr_t)i, 1, nullptr, i % 2);
+  }
 }
 
 void loop() {
-  static uint32_t next_frame = 0;
   static uint32_t next_log = 0;
   static bool printed_ip = false;
   maintainWifi();
@@ -266,24 +308,13 @@ void loop() {
   }
   if (!connected) printed_ip = false;
 
-  if (connected && camera_ok && (int32_t)(millis() - next_frame) >= 0) {
-    next_frame = millis() + FRAME_PERIOD_MS;
-    camera_fb_t *fb = esp_camera_fb_get();
-    if (fb) {
-      postFrame(fb);
-      esp_camera_fb_return(fb);
-    } else {
-      capture_failed++;
-    }
-  }
-
   const bool link = last_ok_ms && millis() - last_ok_ms < 3000;
   digitalWrite(PIN_LED, link ? LOW : HIGH);
   if ((int32_t)(millis() - next_log) >= 0) {
     next_log = millis() + 5000;
     Serial.printf("camera=%s link=%s http=%d rtt=%lums sent=%lu failed=%lu err=%s\n", camera_ok ? "ok" : "FAIL",
-                  link ? "up" : "down", last_http_code, (unsigned long)last_rtt_ms, (unsigned long)frames_ok,
-                  (unsigned long)frames_failed, last_error.c_str());
+                  link ? "up" : "down", (int)last_http_code, (unsigned long)last_rtt_ms, (unsigned long)frames_ok,
+                  (unsigned long)frames_failed, last_error);
   }
   delay(5);
 }

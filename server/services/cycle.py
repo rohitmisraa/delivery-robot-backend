@@ -369,15 +369,25 @@ def release_lease(holder: str) -> None:
 
 
 def require_lease(holder: str) -> None:
+    """Allow a control action if this holder has the lease, or nobody holds a live one.
+
+    Every control action renews the lease, so an operator who keeps driving never loses it
+    between heartbeats, and a lapsed lease is picked up again instead of refusing input.
+    Another operator's live lease still blocks.
+    """
     state = _ext("state")
     settings = _ext("settings")
     now = _ext("clock").now_ms()
     with state.lock:
         alive = state.lease_holder and (now - state.lease_ms) <= int(settings.lease_ttl_ms)
-        if not alive or state.lease_holder != holder:
+        if alive and state.lease_holder != holder:
             from server.api.http import APIError
 
-            raise APIError("LEASE_HELD", "take control before driving", 409)
+            raise APIError("LEASE_HELD", f"controlled by {state.lease_name or state.lease_holder}", 409)
+        if state.lease_holder != holder:
+            state.lease_name = holder
+        state.lease_holder = holder
+        state.lease_ms = now
 
 
 def assign_mission(mission_type: str, markers: list[int], dwell_ms: int | None, actor: str) -> dict:
@@ -419,6 +429,12 @@ def note_frame(jpeg: bytes, seq: int) -> None:
     with state.lock:
         if state.frame_seq and seq <= state.frame_seq:
             state.dropped_frames += 1
+            # The camera uploads on parallel connections, so an older frame can land after a
+            # newer one: keep the newer. A big step back or a long gap means the camera
+            # restarted and its seq began again, so accept it.
+            restarted = state.frame_seq - seq > 50 or now - int(state.frame_ms or 0) > 2000
+            if not restarted:
+                return
         state.frame = jpeg
         state.frame_seq = seq
         state.frame_ms = now

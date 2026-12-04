@@ -86,3 +86,41 @@ def test_cam_frame_reaches_the_dashboard(app, client):
 def test_cam_token_cannot_post_sensor(app, client):
     token = _cli_token(app, "cam", "cam")
     assert _firmware_sensor(client, token, 1, 10.0).status_code == 403
+
+
+def test_late_older_frame_does_not_replace_newer(app, client):
+    token = _cli_token(app, "cam", "cam")
+    headers = {"Authorization": f"Bearer {token}", "X-Proto-Version": "1", "Content-Type": "image/jpeg"}
+    newer = b"\xff\xd8NEW" + b"\x00" * 50 + b"\xff\xd9"
+    older = b"\xff\xd8OLD" + b"\x00" * 50 + b"\xff\xd9"
+    assert client.post("/frame?seq=5", data=newer, headers=headers).status_code == 204
+    assert client.post("/frame?seq=4", data=older, headers=headers).status_code == 204
+    with app.extensions["state"].lock:
+        assert app.extensions["state"].frame == newer
+    # A small step back within 2 s is a late parallel upload, not a camera reboot.
+    assert client.post("/frame?seq=1", data=older, headers={**headers}).status_code == 204
+    with app.extensions["state"].lock:
+        assert app.extensions["state"].frame == newer  # small step back, recent: still ignored
+
+
+def test_drive_page_and_frame_polling(app, client):
+    from tests.conftest import auth_headers, login
+
+    csrf = login(client)
+    page = client.get("/drive")
+    assert page.status_code == 200 and b"drive.js" in page.data
+    assert client.get("/api/v1/frame.jpg").status_code == 404  # no frame yet
+
+    cam = _cli_token(app, "cam", "cam")
+    jpeg = b"\xff\xd8" + b"\x01" * 80 + b"\xff\xd9"
+    client.post("/frame?seq=7", data=jpeg, headers={"Authorization": f"Bearer {cam}", "Content-Type": "image/jpeg"})
+    first = client.get("/api/v1/frame.jpg")
+    assert first.status_code == 200 and first.headers["X-Frame-Seq"] == "7" and first.data == jpeg
+    assert client.get("/api/v1/frame.jpg?after=7").status_code == 204
+
+    # Driving renews the lease and a lapsed lease is picked up again instead of refusing input.
+    assert client.post("/api/v1/manual", json={"v": 0.1, "spin": 0}, headers=auth_headers(csrf)).status_code == 200
+    state = app.extensions["state"]
+    with state.lock:
+        state.lease_ms -= 60_000
+    assert client.post("/api/v1/manual", json={"v": 0.1, "spin": 0}, headers=auth_headers(csrf)).status_code == 200

@@ -13,6 +13,7 @@ pages = Blueprint("pages", __name__)
 
 NAV = [
     ("live", "Live", "pages.live_page"),
+    ("drive", "Drive", "pages.drive_page"),
     ("sim", "Simulate", "pages.sim_page"),
     ("missions", "Missions", "pages.missions_page"),
     ("trials", "Trials", "pages.trials_page"),
@@ -25,6 +26,7 @@ NAV = [
 
 TITLES = {
     "live": "Live",
+    "drive": "Drive",
     "sim": "Simulator",
     "missions": "Missions",
     "trials": "Trials and evidence",
@@ -65,6 +67,11 @@ def _render(page: str, **extra):
 @pages.get("/")
 def live_page():
     return _render("live")
+
+
+@pages.get("/drive")
+def drive_page():
+    return _render("drive")
 
 
 @pages.get("/sim")

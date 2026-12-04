@@ -635,10 +635,19 @@ def vision_save():
 def frame_jpg():
     require_operator()
     state = current_app.extensions["state"]
-    blob = state.annotated or state.frame
+    with state.lock:
+        blob = state.annotated or state.frame
+        seq = int(state.frame_seq or 0)
     if not blob:
         raise APIError("NOT_FOUND", "no frame yet", 404)
-    return Response(blob, mimetype="image/jpeg")
+    # ?after=N lets a polling client skip a download when no newer frame has arrived.
+    if request.args.get("after", "") == str(seq):
+        response = Response(status=204)
+    else:
+        response = Response(blob, mimetype="image/jpeg")
+    response.headers["X-Frame-Seq"] = str(seq)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @bp.get("/api/v1/stream.mjpg")

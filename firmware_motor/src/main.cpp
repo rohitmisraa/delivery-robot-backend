@@ -56,7 +56,7 @@
 #define ROBOT_OTA_PASSWORD ""
 #endif
 
-static const char *FW_VERSION = "motor-2.0";
+static const char *FW_VERSION = "motor-2.1";
 static const char *OTA_HOSTNAME = "robot-main";
 
 /* Pins: the robot as wired (ENB moved off GPIO12, a boot strapping pin). */
@@ -280,6 +280,8 @@ static void netTask(void *) {
   WiFiClient plainClient;
   secureClient.setCACert(CA_ROOTS_PEM);
   secureClient.setTimeout(HTTP_TIMEOUT_MS / 1000 + 1);
+  /* Default handshake timeout is 120 s: a server restart left the robot stuck that long. */
+  secureClient.setHandshakeTimeout(5);
   HTTPClient http;
   http.setReuse(true);
   http.setTimeout(HTTP_TIMEOUT_MS);
@@ -312,6 +314,7 @@ static void netTask(void *) {
     if (!begun) {
       setError("http.begin failed");
       posts_failed++;
+      secureClient.stop();
       vTaskDelay(pdMS_TO_TICKS(500));
       continue;
     }
@@ -335,6 +338,8 @@ static void netTask(void *) {
       else snprintf(text, sizeof(text), "%s", HTTPClient::errorToString(code).c_str());
       setError(text);
       http.end();  /* drop the connection; the next loop reconnects */
+      secureClient.stop();
+      plainClient.stop();
       vTaskDelay(pdMS_TO_TICKS(code == 401 || code == 403 ? 3000 : 300));
       continue;
     }

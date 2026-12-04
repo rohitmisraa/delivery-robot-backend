@@ -49,7 +49,7 @@
 #define ROBOT_OTA_PASSWORD ""
 #endif
 
-static const char *FW_VERSION = "cam-2.2";
+static const char *FW_VERSION = "cam-2.3";
 static const char *OTA_HOSTNAME = "robot-cam";
 static const int PIN_LED = 33;            /* small red LED on the back, LOW = on */
 static const uint32_t FRAME_PERIOD_MS = 110;  /* per sender; server allows 10 frames/s */
@@ -154,6 +154,8 @@ static void senderTask(void *arg) {
   WiFiClient plainClient;
   secureClient.setCACert(CA_ROOTS_PEM);
   secureClient.setTimeout(HTTP_TIMEOUT_MS / 1000 + 1);
+  /* Default handshake timeout is 120 s: a server restart left the robot stuck that long. */
+  secureClient.setHandshakeTimeout(5);
   HTTPClient http;
   http.setReuse(true);
   http.setTimeout(HTTP_TIMEOUT_MS);
@@ -203,6 +205,8 @@ static void senderTask(void *arg) {
       else snprintf(text, sizeof(text), "%s", HTTPClient::errorToString(code).c_str());
       setError(text);
       http.end();
+      secureClient.stop();
+      plainClient.stop();
       vTaskDelay(pdMS_TO_TICKS(code == 401 || code == 403 ? 3000 : 300));
       continue;
     }

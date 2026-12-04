@@ -39,5 +39,24 @@ Separate 5 V supply from the motor driver.
 
 ## VPS TLS
 
-`USE_WSS=1` in `config.h` selects the WebSocket client. The root CA PEM is compiled in.
-NTP must be synced before the TLS handshake. LAN builds keep `USE_WSS=0` and plain HTTP.
+Both boards connect out to the server with HTTP keep-alive (`setReuse`). When
+`ROBOT_SERVER_BASE` starts with `https://` they use TLS with the root CAs in
+`src/ca_roots.h` (GlobalSign Root CA, which anchors the Google Trust Services chain the
+VPS serves today, and ISRG Root X1 as a fallback). NTP is synced before the first TLS
+handshake. LAN builds use a plain `http://` base. `/ws/device` stays available on the
+server but the firmware does not use it.
+
+## As built (firmware 2.0)
+
+- Pins (motor): ENA 13, IN1 14, IN2 27, ENB 25, IN3 33, IN4 32, TRIG 5, ECHO 18
+  (through a 1k/2k divider), LED 2. ENB is not on GPIO12: a HIGH there at boot breaks flash.
+- Command age uses the local clock: `millis() - received_ms > ttl_ms` stops the motors.
+  `issued_ms` is epoch milliseconds and does not fit a 32-bit `millis()`.
+- No echo reports `far`. `fault` needs 20 x `NONE_FAULT_MS` of continuous silence, because
+  the HC-SR04 misses angled or soft surfaces for short stretches in a real room.
+- PWM uses `analogWrite`, so the same source builds on arduino-esp32 2.x, 3.x and 4.x.
+- Secrets (Wi-Fi, server URL, device token, optional OTA password) live in the gitignored
+  `secrets.h`; copy `secrets.example.h`. Provision tokens with
+  `flask --app server.wsgi:app create-device --name motor --role motor`.
+- OTA hostnames `robot-main` and `robot-cam`. Debug pages on the LAN:
+  motor `http://<ip>/status`, camera `http://<ip>/health` and `/capture.jpg`.

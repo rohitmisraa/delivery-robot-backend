@@ -21,3 +21,6 @@ tools/_edge_probe.py
 deploy/.env
 tmp_*
 node_modules/
+
+# Firmware secrets (Wi-Fi, device tokens)
+firmware_*/secrets.h

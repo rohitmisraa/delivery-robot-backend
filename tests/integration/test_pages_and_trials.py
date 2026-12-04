@@ -38,10 +38,13 @@ def test_login_and_pages_render(client):
 def test_firmware_sources_match_the_contract():
     motor = (ROOT / "firmware_motor" / "src" / "main.cpp").read_text(encoding="utf-8")
     cam = (ROOT / "firmware_cam" / "src" / "main.cpp").read_text(encoding="utf-8")
-    for needle in ("cmd_seq", "d_status", "armed", "setReuse", "issued_ms", "NONE_FAULT_MS", "WHEEL_BASE", "esp_task_wdt_init(2", "/ws/device"):
-        assert needle in motor
-    for needle in ("setReuse", "/frame", "/ws/device", "FRAMESIZE_QVGA", "CONFIG_HASH"):
-        assert needle in cam
+    # Command age is timed on the robot's clock from when the reply arrived (received_ms vs
+    # ttl_ms): issued_ms is epoch ms and does not fit the firmware's 32-bit millis().
+    for needle in ("cmd_seq", "d_status", "armed", "setReuse", "ttl_ms", "received_ms", "NONE_FAULT_MS",
+                   "WHEEL_BASE", "/sensor", "CA_ROOTS_PEM", "STOP_CM"):
+        assert needle in motor, needle
+    for needle in ("setReuse", "/frame", "FRAMESIZE_QVGA", "CONFIG_HASH", "CA_ROOTS_PEM"):
+        assert needle in cam, needle
 
 
 def test_v1_added_delay_stays_inside_the_budget():

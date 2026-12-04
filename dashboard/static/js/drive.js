@@ -1,6 +1,6 @@
 /* Drive page: hold-to-drive buttons + W/A/S/D, live camera, robot status.
  *
- * The server forgets manual input after MANUAL_TTL_MS (400 ms) and the robot stops when its
+ * The server forgets manual input after MANUAL_TTL_MS (400 ms; 1 s on the VPS) and the robot stops when its
  * command is older than ttl_ms, so while a control is held this page re-sends it every
  * 100 ms. Releasing (or losing focus, or closing the tab) stops the robot. */
 (function () {

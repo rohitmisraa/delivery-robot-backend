@@ -60,10 +60,21 @@ def _scene_for_decision(state, now: int, body: dict, kind: str) -> dict | None:
     return scene
 
 
+def _link_cfg(cfg: dict) -> dict:
+    """Apply the server's link-timing overrides (settings.manual_ttl_ms / cmd_ttl_ms)."""
+    settings = _ext("settings")
+    out = dict(cfg)
+    if int(settings.manual_ttl_ms) > 0:
+        out["MANUAL_TTL_MS"] = int(settings.manual_ttl_ms)
+    if int(settings.cmd_ttl_ms) > 0:
+        out["CMD_TTL_MS"] = int(settings.cmd_ttl_ms)
+    return out
+
+
 def handle_sensor(body: dict, device: dict) -> dict:
     state = _ext("state")
     clock = _ext("clock")
-    cfg = shared_dict()
+    cfg = _link_cfg(shared_dict())
     now = clock.now_ms()
     started = time.perf_counter()
     with state.lock:
@@ -209,7 +220,7 @@ def _telemetry(state, now: int) -> dict[str, Any]:
     devices = []
     for item in state.devices.values():
         age = now - int(item["last_seen_ms"])
-        devices.append({**item, "age_ms": age, "online": age <= 1000})
+        devices.append({**item, "age_ms": age, "online": age <= int(_ext("settings").device_online_ms)})
     motor_online = any(item["role"] == "motor" and item["online"] for item in devices)
     command_age = None
     if state.last_command:
@@ -498,7 +509,7 @@ def housekeeping_tick() -> None:
             state.lease_name = ""
         offline = []
         for item in state.devices.values():
-            if now - int(item["last_seen_ms"]) > 1000:
+            if now - int(item["last_seen_ms"]) > int(settings.device_online_ms):
                 offline.append(item["name"])
         sensor_stats = window(list(state.sensor_samples), now)
         lat = percentile(list(state.latency), 95)

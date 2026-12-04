@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     seed_admin_password: str = ""
     seed_markers: bool = True
     lease_ttl_ms: int = 3000
+    # Internet links (VPS, phone hotspot) have 0.3-1 s round trips. 0 keeps the shared config
+    # value; the VPS sets these so manual input and commands survive one slow round trip.
+    manual_ttl_ms: int = 0
+    cmd_ttl_ms: int = 0
+    device_online_ms: int = 1000
 
     def auth_on(self) -> bool:
         if self.auth_required is None:

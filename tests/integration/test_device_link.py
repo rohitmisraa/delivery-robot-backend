@@ -124,3 +124,30 @@ def test_drive_page_and_frame_polling(app, client):
     with state.lock:
         state.lease_ms -= 60_000
     assert client.post("/api/v1/manual", json={"v": 0.1, "spin": 0}, headers=auth_headers(csrf)).status_code == 200
+
+
+def test_link_timing_overrides_reach_the_robot(tmp_path):
+    from server.app import create_app
+    from server.storage import repos
+    from server.auth.passwords import hash_password
+
+    app = create_app({
+        "db_path": str(tmp_path / "r.db"), "log_dir": str(tmp_path / "logs"), "auth_required": True,
+        "start_threads": False, "vision_enabled": False, "jwt_secret": "t", "server_mode": "lan",
+        "manual_ttl_ms": 1000, "cmd_ttl_ms": 1500,
+    })
+    conn, lock = app.extensions["db"]
+    with lock:
+        repos.create_user(conn, "admin", hash_password("secret"), "admin", 1)
+    client = app.test_client()
+    token = _cli_token(app, "motor", "motor")
+    csrf = login(client)
+    clock = app.extensions["clock"]
+    clock.freeze(1_000_000)
+    assert client.post("/api/v1/manual", json={"v": 0.2, "spin": 0}, headers=auth_headers(csrf)).status_code == 200
+    clock.advance(700)  # older than the shared 400 ms, inside the 1 s override
+    data = _firmware_sensor(client, token, 1, 100.0).get_json()["data"]
+    assert data["v"] == 0.2 and data["ttl_ms"] == 1500
+    clock.advance(500)  # 1.2 s: deadman
+    assert _firmware_sensor(client, token, 2, 100.0).get_json()["data"]["v"] == 0
+    app.extensions["cycles"].close()

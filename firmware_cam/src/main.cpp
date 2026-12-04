@@ -49,11 +49,12 @@
 #define ROBOT_OTA_PASSWORD ""
 #endif
 
-static const char *FW_VERSION = "cam-2.1";
+static const char *FW_VERSION = "cam-2.2";
 static const char *OTA_HOSTNAME = "robot-cam";
 static const int PIN_LED = 33;            /* small red LED on the back, LOW = on */
 static const uint32_t FRAME_PERIOD_MS = 110;  /* per sender; server allows 10 frames/s */
-static const int SENDERS = 2;                 /* parallel uploads hide the ~0.7 s VPS round trip */
+static const int SENDERS = 1;  /* 2 hides the VPS round trip, but a 2nd TLS session does not fit in the
+                                  ESP32-CAM internal heap (handshakes fail), so keep 1 over HTTPS */
 static const uint32_t CAMERA_RETRY_MS = 5000;
 static const uint32_t HTTP_TIMEOUT_MS = 2000;
 
